@@ -2,7 +2,7 @@
   "name": "insightify",
   "version": "0.1.0",
   "type": "module",
-  "description": "insightify：本地化图表生成与校验工具（数据画像 → 规则推荐 → 渲染 → lint）；当前渲染层基于 AntV G2 / L7，可通过适配器扩展其他可视化库",
+  "description": "insightify: privacy-first local chart generation and validation for AI agents (profile → recommend → lint → render); current renderer built on AntV G2 / L7 with extensible adapters",
   "author": "blinkbean (https://github.com/blinkbean)",
   "repository": {
     "type": "git",
@@ -48,7 +48,7 @@
     "skills",
     "docs/images",
     "README.md",
-    "README.en.md",
+    "README.zh-CN.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",

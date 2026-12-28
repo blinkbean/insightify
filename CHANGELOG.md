@@ -19,7 +19,7 @@ All notable changes to this project are documented here. This project follows
   - HTTP 模式禁用本地 `path`、固定输出目录，防远程读写本机文件。
   - 新增 `Dockerfile`、`.dockerignore`、`docker-compose.yml`（含 canvas 运行库与 Noto CJK 字体）。
 - **工程完善**
-  - 新增 `LICENSE`（MIT）、`README.en.md`、本 `CHANGELOG.md`。
+  - 新增 `LICENSE`（MIT）、英文 README（现默认 `README.md`，中文为 `README.zh-CN.md`）、本 `CHANGELOG.md`。
   - 新增 `test/url.test.js`、`test/http.test.js`。
 - **国际化**
   - 新增 `src/i18n.js` 与 `CHART_LANG=zh|en`：切换工具标题、描述、参数说明、意图标签（`INTENTS_EN`）。

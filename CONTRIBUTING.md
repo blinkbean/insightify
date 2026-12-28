@@ -48,7 +48,7 @@ examples/   synthetic sample data
 test/       node:test suites + fixtures
 ```
 
-See the "代码结构" section of [README.md](README.md) for a module-by-module map.
+See the "代码结构" section of [README.zh-CN.md](README.zh-CN.md#代码结构) for a module-by-module map (English summary: [README.md](README.md)).
 
 ## Adding a chart type
 

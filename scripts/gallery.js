@@ -506,7 +506,7 @@ for (const { chart, p } of pngJobs) {
   await renderPng(toG2(p, { width: 480, height: 360 }), join(imgDir, `${chart}.png`));
 }
 // README 的"支持的图表"表格和"适用场景"表格按 GROUPS 生成，写在两组标记之间，保证和代码一致
-const readmePath = join(ROOT, 'README.md');
+const readmePath = join(ROOT, 'README.zh-CN.md');
 const readme = readFileSync(readmePath, 'utf8');
 const cell = ([, s]) => `<td align="center" width="33%"><img src="docs/images/${s.chart}.png" width="280" height="210" alt="${s.chart}"><br><code>${s.chart}</code> ${CHARTS[s.chart].label}</td>`;
 const tableRows = GROUPS.map(([g, items]) => {
