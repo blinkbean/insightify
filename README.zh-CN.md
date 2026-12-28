@@ -57,20 +57,20 @@ Linux 如 PNG 缺少系统库：`sudo apt-get install libcairo2 libpango-1.0-0 l
 
 ```bash
 # 数据画像（字段名以此为准）
-node src/cli-basic.js profile --path /绝对路径/data.csv
+node src/cli-basic.js profile --path data.csv
 # 图表推荐（可选）
-node src/cli-basic.js recommend --path /绝对路径/data.csv --intent auto
+node src/cli-basic.js recommend --path data.csv --intent auto
 # 渲染离线 HTML（基础版默认 HTML）
-node src/cli-basic.js render --path /绝对路径/data.csv \
+node src/cli-basic.js render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --out-dir output --name demo
 # 完全版可输出 PNG / both，并支持 dashboard
-node src/cli-full.js render --path /绝对路径/data.csv \
+node src/cli-full.js render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --format both --out-dir output --name demo
 ```
 
-- 结果 JSON 中的 `files.html` / `files.png` 即输出路径；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。
+- 把数据文件放在项目目录后可直接用 `--path data.csv`（其他位置填实际路径）；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。结果 JSON 中的 `files.html` / `files.png` 即输出路径。
 - **预览 HTML**：直接用浏览器打开 `files.html`（离线单文件）。在 `render` 后加 `--open` 可自动拉起默认浏览器（macOS `open`、Linux `xdg-open`、Windows `start`）。无桌面/远程环境可用静态服务器：`python3 -m http.server -d output 8000`，然后访问 `http://<主机>:8000/<name>.html`；MCP 客户端也可用返回的 `embed.html`（iframe 片段）嵌入页面。
 
 ### 4. 接入 Agent（Skill）
@@ -83,10 +83,10 @@ npm run install:skill:full                          # 安装 ~/.agents/skills/in
 node scripts/install-skill.mjs full --target ~/.claude/skills   # 自定义目录
 ```
 
-也可以手动复制 `skills/insightify-basic` 或 `skills/insightify-full` 到宿主 skills 目录（如 Claude Code `~/.claude/skills/`、项目 `.agents/skills/`）。
+安装脚本会自动把本机项目路径写入已安装的 Skill，**无需手动设置 CHART_HOME**。如果是手动复制 Skill 目录，在项目目录内执行一次：
 
 ```bash
-export CHART_HOME=/绝对路径/insightify
+export CHART_HOME="$PWD"
 ```
 
 新开会话后直接描述需求，例如“分析 `/路径/data.csv` 并推荐图表后画出来”或“改成条形图，只看前 10 个”。

@@ -20,7 +20,9 @@ test('install-skill：安装 basic / full 到自定义目录', () => {
   const f = run(['full', `--target=${target}`]);
   assert.equal(f.status, 0, f.stderr);
   assert.ok(existsSync(join(target, 'insightify-full', 'SKILL.md')));
-  assert.match(f.stdout, /CHART_HOME=/);
+  assert.ok(existsSync(join(target, 'insightify-full', 'env.sh')));
+  assert.match(f.stdout, /无需手动设置 CHART_HOME/);
+  assert.ok(readFileSync(join(target, 'insightify-full', 'SKILL.md'), 'utf8').includes(ROOT));
 });
 
 test('install-skill：非法参数/版本报错', () => {

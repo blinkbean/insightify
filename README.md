@@ -57,15 +57,15 @@ On Linux, PNG rendering needs system libraries: `sudo apt-get install libcairo2 
 
 ```bash
 # Profile data (use the field names it reports)
-node src/cli-basic.js profile --path /abs/path/data.csv
+node src/cli-basic.js profile --path data.csv
 # Recommend charts (optional)
-node src/cli-basic.js recommend --path /abs/path/data.csv --intent auto
+node src/cli-basic.js recommend --path data.csv --intent auto
 # Render offline HTML (Basic defaults to HTML)
-node src/cli-basic.js render --path /abs/path/data.csv \
+node src/cli-basic.js render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --out-dir output --name demo
 # Full edition can output PNG / both and supports dashboard
-node src/cli-full.js render --path /abs/path/data.csv \
+node src/cli-full.js render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --format both --out-dir output --name demo
 ```
@@ -83,10 +83,10 @@ npm run install:skill:full                          # installs ~/.agents/skills/
 node scripts/install-skill.mjs full --target ~/.claude/skills   # custom directory
 ```
 
-Manual alternative: copy `skills/insightify-basic` or `skills/insightify-full` into your host's skills directory (e.g. Claude Code `~/.claude/skills/`, project `.agents/skills/`).
+The installer writes this project's path directly into the installed Skill, so no manual environment variable is needed. If you copy a Skill folder manually instead, run this once inside the project directory:
 
 ```bash
-export CHART_HOME=/absolute/path/insightify
+export CHART_HOME="$PWD"
 ```
 
 After opening a new session, describe the task in natural language, e.g. "profile `/path/data.csv`, recommend a chart, and render it" or "change it to a bar chart, top 10 only".

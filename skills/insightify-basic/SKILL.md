@@ -19,10 +19,16 @@ bash setup-basic.sh
 
 ## 定位 CLI
 
-把本 skill 目录（`skills/insightify-basic`）复制到你的 Agent Skills 目录后，用环境变量 `CHART_HOME` 指向仓库根目录：
+推荐使用仓库自带安装脚本（会自动把本机项目路径写入本 Skill，无需手动配置环境变量）：
 
 ```bash
-export CHART_HOME=/path/to/insightify
+npm run install:skill:basic
+```
+
+如果是手动复制本目录到 Agent Skills 目录，把下面代码中的 `/path/to/insightify` 改成你的项目文件夹路径：
+
+```bash
+export CHART_HOME="/path/to/insightify"
 CLI="node $CHART_HOME/src/cli-basic.js"
 ```
 
@@ -32,20 +38,20 @@ CLI="node $CHART_HOME/src/cli-basic.js"
 
 1. **画像**（画图前先做，字段名以这里为准）：
    ```bash
-   $CLI profile --path /abs/path/data.csv
+   $CLI profile --path data.csv
    ```
    返回 `fields`（type / role / distinct / stats / percent）、`sample` 和 `quality`（重复行、空值率、小样本、IQR 离群、时间缺口）。也支持 `--data '[{"c":"A","v":3}]'`。
 
 2. **推荐**（可选但推荐）：
    ```bash
-   $CLI recommend --path /abs/path/data.csv --intent auto
-   $CLI recommend --path /abs/path/data.csv --intent trend --fields '{"x":"date","y":"value"}'
+   $CLI recommend --path data.csv --intent auto
+   $CLI recommend --path data.csv --intent trend --fields '{"x":"date","y":"value"}'
    ```
    `intent` 可选：`auto` `trend` `compare` `rank` `composition` `distribution` `correlation` `crosstab` `flow` `funnel` `breakdown` `kpi` `schedule` `geo`。返回最多 3 个候选（含可直接渲染的 `spec`、理由）、首选候选的 `insight`/`insights`，以及 `whyNot`（为什么没推荐某些常见图）和 `clarify`（自动判断有歧义时）。没有用户标题时会自动给结论式标题。
 
 3. **渲染**：
    ```bash
-   $CLI render --path /abs/path/data.csv \
+   $CLI render --path data.csv \
      --spec '{"chart":"line","x":"date","y":"value","title":"趋势"}' \
      --out-dir output --name trend
    ```

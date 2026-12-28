@@ -14,4 +14,4 @@ node src/cli-basic.js version
 echo ""
 echo "基础版已就绪。可以直接试一下："
 echo "  node src/cli-basic.js render --path <你的数据.csv> --spec '{\"chart\":\"bar\",\"x\":\"类别字段\",\"y\":\"数值字段\"}' --out-dir output"
-echo "把 skills/insightify-basic 复制到你的 Agent Skills 目录即可自动触发。"
+echo "安装 Skill：npm run install:skill:basic（自动写入项目路径，无需手动设置 CHART_HOME）"

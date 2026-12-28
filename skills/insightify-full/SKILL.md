@@ -21,10 +21,16 @@ npm install            # 需要 Node 20+；PNG 还需本机中文字体（CHART_
 
 - PNG 依赖 `canvas`（可选依赖）；缺失时 `--format both` 会降级为仅 HTML，`--format png` 会报错并提示原因。
 - L7 是 `@antv/l7`（已随 npm install 安装），HTML 才会用 L7，PNG 始终是 G2 静态版。
-- 完全版也提供 CLI（Skill 与脚本使用）：
+- 安装完全版 Skill（会自动把本机项目路径写入 Skill，无需手动配置环境变量）：
 
 ```bash
-export CHART_HOME=/path/to/insightify
+npm run install:skill:full
+```
+
+如果是手动复制 Skill 目录，把下面的 `/path/to/insightify` 改成项目文件夹路径：
+
+```bash
+export CHART_HOME="/path/to/insightify"
 CLI="node $CHART_HOME/src/cli-full.js"
 ```
 
@@ -32,29 +38,29 @@ CLI="node $CHART_HOME/src/cli-full.js"
 
 1. **数据画像**：
    ```bash
-   $CLI profile --path /abs/data.csv        # 也可 --url https://... 或 --data '[...]'
+   $CLI profile --path data.csv        # 也可 --url https://... 或 --data '[...]'
    ```
    返回字段画像与 `quality`（重复行、空值率、小样本、离群、时间缺口）。
 
 2. **推荐**：
    ```bash
-   $CLI recommend --path /abs/data.csv --intent trend --fields '{"x":"date","y":"value"}'
+   $CLI recommend --path data.csv --intent trend --fields '{"x":"date","y":"value"}'
    ```
    返回候选 spec、`insight`/`insights`、`whyNot`、`clarify`。
 
 3. **渲染**：
    ```bash
-   $CLI render --path /abs/data.csv \
+   $CLI render --path data.csv \
      --spec '{"chart":"line","x":"date","y":"value"}' \
      --format both --out-dir output --name trend
-   $CLI render --path /abs/data.csv --spec '{"chart":"od_map","lon":"lon","lat":"lat","lon2":"lon2","lat2":"lat2","engine":"l7","l7":{"arcHeight":0.3},"animate":"comet"}' --format html
+   $CLI render --path data.csv --spec '{"chart":"od_map","lon":"lon","lat":"lat","lon2":"lon2","lat2":"lat2","engine":"l7","l7":{"arcHeight":0.3},"animate":"comet"}' --format html
    ```
    复杂 spec 建议 `--spec-file spec.json` 或 `--payload '{"tool":"render","args":{...}}'` / `--payload-file`。
    `--format`：`png`（默认）、`html`、`both`。返回 `files`、`lint`/`fixes`（可合并补丁）、`warnings`、`notes`、`embed`（HTML iframe 片段）、`meta`（`dataHash`/`specVersion`/`libVersion`/`dataQuality`）。
 
 4. **仪表盘**：
    ```bash
-   $CLI dashboard --path /abs/data.csv --charts-file charts.json --out-dir output --name dashboard
+   $CLI dashboard --path data.csv --charts-file charts.json --out-dir output --name dashboard
    # charts.json: [{"spec":{"chart":"bar","x":"c","y":"v"},"title":"标题"}, ...]（最多 12 张）
    ```
    只支持 HTML；个别坏图会跳过并记入 `warnings`。
