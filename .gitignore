@@ -10,3 +10,6 @@ coverage/
 .DS_Store
 .env
 .env.*
+
+# Local-only notes (not pushed)
+*.local.md

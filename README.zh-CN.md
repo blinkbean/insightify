@@ -624,18 +624,3 @@ test/              单元测试
 其余运行时依赖（`@modelcontextprotocol/sdk`、`zod`、可选 `canvas`）均为 MIT，许可证文本见各包 `node_modules/`。生成的 HTML 文件会内嵌 AntV 版权与许可声明注释。
 
 `insightify` 为独立项目，与 AntV / 阿里巴巴集团无隶属、赞助或背书关系；“AntV”“G2”“L7”为各自权利人的商标。当前渲染层通过适配模块（`g2spec` / `geospec` / `l7spec` / `render`）接入引擎，后续可扩展其他可视化库，`NOTICE` 会随依赖变更同步更新。
-
-## 已知限制
-
-- 地图支持省级、世界国家级和 L7 WebGL 引擎；关系图（G6）、透视表（S2）还没有接。
-- g2-ssr 0.2.0 没有 sunburst / partition / beeswarm 这几个 mark：旭日图用极坐标 rect 拼成，只支持两层、不能下钻；蜂群图的点位由代码排布，点很密时会有少量重叠。
-- 密度热力图先分成 30×20 个格子再着色，看的是大致的聚集区域，不是精确的核密度估计。
-- 词云的排布带随机性，每次生成的位置会略有不同。
-- 韦恩图只标单个集合的大小，交集大小写在返回的 notes 里和 tooltip 中；超过 3 个集合时圆形无法准确表示交集。
-- 数据文件上限 200MB，全部读进内存；大数据先聚合。
-- 数据层只支持过滤（`filter`）和派生字段（`calc`），不支持时间重采样、窗口函数（同比 / 环比 / 移动平均）和 SQL。
-- `path`、`outDir` 受路径白名单限制：默认只允许项目目录、当前目录和 `CHART_OUT_DIR`，其他目录用 `CHART_ALLOWED_DIRS` 追加；符号链接解析到白名单外也会被挡住。
-- PNG 渲染在独立子进程里进行：g2-ssr 崩溃或超时只让这一次渲染失败，不会带挂 MCP 服务。
-- 不支持 Parquet。
-- g2-ssr 渲染完必须 `destroy()`，否则进程不退出（`render.js` 已处理）。
-- PNG 渲染跨平台需要原生 canvas：macOS 用预编译包；Linux 需 cairo / pango 等系统库（Dockerfile 已装好）和中文字体；缺失时自动降级为 HTML。

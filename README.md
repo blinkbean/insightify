@@ -628,18 +628,3 @@ This project is released under the [MIT License](LICENSE). The current rendering
 Other runtime dependencies (`@modelcontextprotocol/sdk`, `zod`, optional `canvas`) are MIT licensed; see each package under `node_modules/`. Generated HTML files include an attribution/license comment for the inlined AntV code.
 
 `insightify` is an independent project, not affiliated with, endorsed by, or sponsored by AntV or Alibaba Group. "AntV", "G2", and "L7" are trademarks of their respective owners. Rendering is adapter-based (`g2spec` / `geospec` / `l7spec` / `render`), allowing other visualization libraries to be added later; `NOTICE` is updated whenever dependencies change.
-
-## Known limitations
-
-- Maps support province-level, world country-level, and the L7 WebGL engine; relation graphs (G6) and pivot tables (S2) are not integrated yet.
-- g2-ssr 0.2.0 lacks sunburst / partition / beeswarm marks: the sunburst is assembled from polar rects (2 levels only, no drill-down); beeswarm positions are computed in code and may overlap slightly when points are dense.
-- Density heatmaps bin into a 30×20 grid first, showing approximate clusters rather than an exact kernel density estimate.
-- Word clouds use randomized layout; positions differ slightly on each run.
-- Venn diagrams show only single-set sizes; intersection sizes appear in response `notes` and tooltip; with more than 3 sets, circles cannot represent intersections accurately.
-- Data files are capped at 200MB and loaded fully into memory; aggregate large datasets first.
-- The data layer only supports row filtering (`filter`) and derived fields (`calc`); it does not support time resampling, window functions (YoY / MoM / moving average), or SQL.
-- `path` and `outDir` are restricted by a path allowlist: project dir, cwd, and `CHART_OUT_DIR` by default; add more with `CHART_ALLOWED_DIRS`; symlinks resolving outside are also blocked.
-- PNG rendering runs in a separate subprocess: a g2-ssr crash or timeout only fails that single render and does not take down the MCP server.
-- Parquet is not supported.
-- g2-ssr must call `destroy()` after rendering or the process never exits (handled in `render.js`).
-- Cross-platform PNG rendering requires native canvas: prebuilt on macOS; Linux needs cairo / pango system libraries (installed in the Dockerfile) and a CJK font; when missing it degrades to HTML automatically.
