@@ -1,0 +1,6 @@
+# Default owners for everything in this repo.
+# Maintainers for this repository.
+* @blinkbean
+
+# CI and release config
+/.github/ @blinkbean

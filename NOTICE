@@ -1,0 +1,63 @@
+insightify
+==========
+
+Copyright (c) 2026 insightify contributors
+
+This project is independent and not affiliated with, endorsed by, or sponsored
+by AntV or Alibaba Group.
+
+Third-party software & current rendering engine
+-----------------------------------------------
+
+The current rendering layer is built on the AntV visualization libraries below.
+Their attribution and license notices are retained as required by the MIT
+License:
+
+  - @antv/g2 5.4.9 — MIT — Copyright (c) 2021 AntV
+    Conventional chart specs/rendering (PNG via @antv/g2-ssr, HTML via inline G2).
+  - @antv/l7 3.0.1 — MIT — Copyright (c) 2018 AntV AI Visualization Team
+    Optional HTML WebGL engine for geographic charts (spec.engine = "l7").
+  - @antv/g2-ssr 0.2.0 — MIT — optional, used for server-side PNG rendering.
+
+MIT License text for the AntV libraries:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Other runtime dependencies (all MIT; full texts in each package's LICENSE):
+
+  - @modelcontextprotocol/sdk
+  - zod
+  - canvas (optional)
+  - @antv/l7 dependencies and other transitive packages as listed in package-lock.json
+
+Architecture note
+-----------------
+
+Rendering is accessed through adapter modules (g2spec/geospec/l7spec/render).
+Additional visualization libraries may be integrated in future releases; this
+NOTICE is updated whenever bundled dependencies change. AntV attribution above
+describes the current dependencies and does not imply future exclusivity.
+
+Trademarks
+----------
+
+"AntV", "G2", and "L7" are trademarks or registered trademarks of their
+respective owners and are used here only to describe the rendering engines this
+project currently builds upon. All other trademarks are the property of their
+respective owners.

@@ -1,0 +1,19 @@
+# HTTP 模式本地部署：docker compose up --build
+# 远程模式禁用本地 path，数据请用 url 或内联 data。
+services:
+  insightify:
+    build: .
+    image: insightify:latest
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      CHART_OUT_DIR: /data/output
+      CHART_ALLOWED_DIRS: /data
+      CHART_FONT: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+      # 如需允许访问内网数据源，把主机名加入：
+      # CHART_ALLOWED_HOSTS: "internal.example.com"
+    volumes:
+      - ./output:/data/output
+    restart: unless-stopped

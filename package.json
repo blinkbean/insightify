@@ -1,0 +1,102 @@
+{
+  "name": "insightify",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "insightify：本地化图表生成与校验工具（数据画像 → 规则推荐 → 渲染 → lint）；当前渲染层基于 AntV G2 / L7，可通过适配器扩展其他可视化库",
+  "author": "blinkbean (https://github.com/blinkbean)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blinkbean/insightify.git"
+  },
+  "homepage": "https://github.com/blinkbean/insightify#readme",
+  "bugs": {
+    "url": "https://github.com/blinkbean/insightify/issues"
+  },
+  "license": "MIT",
+  "main": "src/mcp.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/mcp.js"
+    },
+    "./server": {
+      "types": "./types/server.d.ts",
+      "default": "./src/server.js"
+    },
+    "./http": {
+      "types": "./types/http.d.ts",
+      "default": "./src/http.js"
+    },
+    "./refine": {
+      "types": "./types/refine.d.ts",
+      "default": "./src/refine.js"
+    }
+  },
+  "bin": {
+    "insightify": "src/server.js",
+    "insightify-http": "src/http.js",
+    "insightify-basic": "src/cli-basic.js",
+    "insightify-full": "src/cli-full.js"
+  },
+  "files": [
+    "src",
+    "types",
+    "scripts",
+    "config",
+    "examples",
+    "skills",
+    "docs/images",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "LICENSE",
+    "NOTICE",
+    "setup.sh",
+    "setup-basic.sh"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "insightify",
+    "mcp",
+    "model-context-protocol",
+    "antv",
+    "g2",
+    "chart",
+    "visualization",
+    "data-viz",
+    "local",
+    "offline"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "start:http": "node src/http.js",
+    "chart:basic": "node src/cli-basic.js",
+    "chart:full": "node src/cli-full.js",
+    "test": "node --test test/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage test/*.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "gallery": "node scripts/gallery.js",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@antv/g2": "5.4.9",
+    "@antv/l7": "3.0.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "@antv/g2-ssr": "0.2.0",
+    "canvas": "3.2.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.4"
+  }
+}

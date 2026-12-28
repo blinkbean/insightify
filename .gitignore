@@ -1,0 +1,12 @@
+node_modules/
+output/
+scratch/
+gallery/
+.homegraph/
+.playwright-mcp/
+coverage/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
