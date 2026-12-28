@@ -1,7 +1,7 @@
 // 数据层变换：spec.calc（派生字段）和 spec.filter（过滤行），在类型转换、聚合之前对原始行做。
 // 先算 calc 再 filter，所以过滤条件可以用派生出来的字段。变换后重新做数据画像（类型、统计量都会更新）。
 //   calc:   { profit: "revenue - cost", margin: "profit / revenue * 100" }   —— 表达式语法见 expr.js
-//   filter: { field: "date", gte: "2026-12-05" } / [条件, ...] / { or: [...] } / { and: [...] } / "requests >= 1000 && region == '华东'"
+//   filter: { field: "date", gte: "2026-12-05" } / [条件, ...] / { or: [...] } / { and: [...] } / "score >= 80 && subject == '数学'"
 //           条件运算符：eq ne gt gte lt lte in notIn contains between
 import { profileRows } from './profile.js';
 import { compileExpr, truthy } from './expr.js';
@@ -82,7 +82,7 @@ export function applyTransforms(inputRows, profile, spec, { tz = 8, convert } = 
         return (tv) => tv != null && String(tv).includes(s);
       }
       if (op === 'in' || op === 'notIn') {
-        if (!Array.isArray(arg)) throw fail(`filter ${where}：值要写成数组，如 ["华东", "华南"]`);
+        if (!Array.isArray(arg)) throw fail(`filter ${where}：值要写成数组，如 ["数学", "艺术"]`);
         const vals = arg.map((v) => coerce(f, v, where));
         const hit = (tv) => vals.some((v) => v === tv);
         return op === 'in' ? hit : (tv) => !hit(tv);

@@ -92,8 +92,8 @@ const specSchema = z
       z.record(z.string(), z.any()),
       z.array(z.any()),
     ]).optional().describe(tr(
-      '过滤行（聚合之前）：{ field, gte/gt/lt/lte/eq/ne/in/notIn/contains/between }、条件数组、{ and: [...] } / { or: [...] }，或表达式字符串 "requests >= 1000 && region == \'华东\'"；先算 calc 再过滤，可用派生字段',
-      'Row filter (before aggregation): { field, gte/gt/lt/lte/eq/ne/in/notIn/contains/between }, an array of conditions, { and: [...] } / { or: [...] }, or an expression string "requests >= 1000 && region == \'East\'"; calc runs before filter, so derived fields are available',
+      '过滤行（聚合之前）：{ field, gte/gt/lt/lte/eq/ne/in/notIn/contains/between }、条件数组、{ and: [...] } / { or: [...] }，或表达式字符串 "score >= 80 && subject == \'数学\'"；先算 calc 再过滤，可用派生字段',
+      'Row filter (before aggregation): { field, gte/gt/lt/lte/eq/ne/in/notIn/contains/between }, an array of conditions, { and: [...] } / { or: [...] }, or an expression string "score >= 80 && subject == \'math\'"; calc runs before filter, so derived fields are available',
     )),
     calc: z.record(z.string(), z.string()).optional().describe(tr(
       '派生字段 { 新字段名: "表达式" }，如 { profit: "revenue - cost", margin: "profit / revenue * 100" }；支持 + - * / %、比较、&& || !、括号、abs round sqrt if coalesce 等函数；按定义顺序计算',

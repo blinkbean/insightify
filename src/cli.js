@@ -1,12 +1,13 @@
 // 共享 CLI：基础版（HTML-only，零原生依赖）与完全版（全部能力）都通过这里执行。
 // 用法：node src/cli-basic.js <command> [--key value ...] 或 --payload '{"tool":"render","args":{...}}'
 import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { catalog } from './catalog.js';
 import { profileTool, recommendTool, renderTool, dashboardTool } from './core.js';
 import { refine } from './refine.js';
 
 const PKG = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const BOOL_FLAGS = new Set(['help', 'version']);
+const BOOL_FLAGS = new Set(['help', 'version', 'open']);
 
 function parseArgv(argv) {
   const positionals = [];
@@ -64,8 +65,8 @@ function usage(edition) {
     '  list                                列出支持的图表与选项',
     '  profile  --path data.csv            数据画像（path / data；完全版还支持 url）',
     '  recommend --path data.csv --intent trend [--fields {"x":"date","y":"value"}]',
-    '  render   --path data.csv --spec \'{"chart":"line","x":"date","y":"value"}\' [--out-dir output] [--name chart]',
-    basic ? '           （基础版固定输出 HTML，默认 --format html）' : '           [--format png|html|both]',
+    '  render   --path data.csv --spec \'{"chart":"line","x":"date","y":"value"}\' [--out-dir output] [--name chart] [--open]',
+    basic ? '           （基础版固定输出 HTML，默认 --format html；--open 自动在浏览器打开）' : '           [--format png|html|both]',
     '  refine   --spec \'{"chart":"line"}\' --instruction "改成柱状图"',
     ...(basic ? [] : ['  dashboard --charts-file charts.json [--out-dir output] [--title "看板"]', '  dashboard --charts \'[{"spec":{"chart":"bar","x":"c","y":"v"}}]\'']),
     '',
@@ -82,6 +83,13 @@ function catalogFor(edition) {
     delete c.options?.l7;
   }
   return { edition, ...c };
+}
+
+function openFile(file) {
+  const cmd = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open';
+  const args = process.platform === 'win32' ? ['/c', 'start', '', file] : [file];
+  const r = spawnSync(cmd, args, { stdio: 'ignore' });
+  if (r.error) throw new Error(`无法自动打开浏览器：${r.error.message}。请手动打开文件：${file}`);
 }
 
 async function dispatch(edition, cmd, rawOpts) {
@@ -137,6 +145,10 @@ async function dispatch(edition, cmd, rawOpts) {
       name: opts.name != null ? String(opts.name) : undefined,
       ...sourceOf(opts),
     });
+    if (opts.open) {
+      const target = result.files?.html ?? result.files?.png;
+      if (target) openFile(target);
+    }
     return result;
   }
   if (cmd === 'dashboard') {

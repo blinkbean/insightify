@@ -15,7 +15,7 @@ const F = generate();
 test('默认允许项目目录和当前目录；别的目录要 CHART_ALLOWED_DIRS 追加', () => {
   const dirs = allowedDirs();
   assert.ok(dirs.includes(assertAllowed(ROOT)));
-  assert.ok(isAllowed(join(ROOT, 'examples/data/od_requests.csv')));
+  assert.ok(isAllowed(join(ROOT, 'examples/data/city_trips.csv')));
   assert.ok(!isAllowed('/etc/passwd'));
   assert.throws(() => assertAllowed('/etc/passwd', '数据文件'), /不在允许的目录里/);
   assert.throws(() => loadRows({ path: '/etc/passwd' }), /不在允许的目录里/);

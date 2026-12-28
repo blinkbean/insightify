@@ -1,0 +1,290 @@
+[
+  {
+    "sample_id": "S-0001",
+    "variety": "红富士",
+    "yield_kg": 78.3,
+    "quality_rate": "87.1%"
+  },
+  {
+    "sample_id": "S-0002",
+    "variety": "嘎啦",
+    "yield_kg": 140.2,
+    "quality_rate": "86.0%"
+  },
+  {
+    "sample_id": "S-0003",
+    "variety": "黄元帅",
+    "yield_kg": 122.5,
+    "quality_rate": "90.1%"
+  },
+  {
+    "sample_id": "S-0004",
+    "variety": "蜜脆",
+    "yield_kg": 39.4,
+    "quality_rate": "92.1%"
+  },
+  {
+    "sample_id": "S-0005",
+    "variety": "国光",
+    "yield_kg": 38.7,
+    "quality_rate": "91.1%"
+  },
+  {
+    "sample_id": "S-0006",
+    "variety": "秦冠",
+    "yield_kg": 47.6,
+    "quality_rate": "86.3%"
+  },
+  {
+    "sample_id": "S-0007",
+    "variety": "红将军",
+    "yield_kg": 114.4,
+    "quality_rate": "96.6%"
+  },
+  {
+    "sample_id": "S-0008",
+    "variety": "乔纳金",
+    "yield_kg": 63.3,
+    "quality_rate": "88.1%"
+  },
+  {
+    "sample_id": "S-0009",
+    "variety": "红富士",
+    "yield_kg": 132.9,
+    "quality_rate": "98.3%"
+  },
+  {
+    "sample_id": "S-0010",
+    "variety": "嘎啦",
+    "yield_kg": 126.9,
+    "quality_rate": "90.6%"
+  },
+  {
+    "sample_id": "S-0011",
+    "variety": "黄元帅",
+    "yield_kg": 201.7,
+    "quality_rate": "85.7%"
+  },
+  {
+    "sample_id": "S-0012",
+    "variety": "蜜脆",
+    "yield_kg": 183.5,
+    "quality_rate": "89.1%"
+  },
+  {
+    "sample_id": "S-0013",
+    "variety": "国光",
+    "yield_kg": 58.0,
+    "quality_rate": "86.6%"
+  },
+  {
+    "sample_id": "S-0014",
+    "variety": "秦冠",
+    "yield_kg": 90.5,
+    "quality_rate": "96.4%"
+  },
+  {
+    "sample_id": "S-0015",
+    "variety": "红将军",
+    "yield_kg": 70.5,
+    "quality_rate": "93.1%"
+  },
+  {
+    "sample_id": "S-0016",
+    "variety": "乔纳金",
+    "yield_kg": 156.0,
+    "quality_rate": "90.2%"
+  },
+  {
+    "sample_id": "S-0017",
+    "variety": "红富士",
+    "yield_kg": 118.6,
+    "quality_rate": "85.9%"
+  },
+  {
+    "sample_id": "S-0018",
+    "variety": "嘎啦",
+    "yield_kg": 33.7,
+    "quality_rate": "87.9%"
+  },
+  {
+    "sample_id": "S-0019",
+    "variety": "黄元帅",
+    "yield_kg": 148.5,
+    "quality_rate": "91.0%"
+  },
+  {
+    "sample_id": "S-0020",
+    "variety": "蜜脆",
+    "yield_kg": 85.5,
+    "quality_rate": "93.2%"
+  },
+  {
+    "sample_id": "S-0021",
+    "variety": "国光",
+    "yield_kg": 113.6,
+    "quality_rate": "89.2%"
+  },
+  {
+    "sample_id": "S-0022",
+    "variety": "秦冠",
+    "yield_kg": 178.0,
+    "quality_rate": "94.8%"
+  },
+  {
+    "sample_id": "S-0023",
+    "variety": "红将军",
+    "yield_kg": 81.9,
+    "quality_rate": "93.0%"
+  },
+  {
+    "sample_id": "S-0024",
+    "variety": "乔纳金",
+    "yield_kg": 135.5,
+    "quality_rate": "97.3%"
+  },
+  {
+    "sample_id": "S-0025",
+    "variety": "红富士",
+    "yield_kg": 151.3,
+    "quality_rate": "89.0%"
+  },
+  {
+    "sample_id": "S-0026",
+    "variety": "嘎啦",
+    "yield_kg": 199.4,
+    "quality_rate": "86.7%"
+  },
+  {
+    "sample_id": "S-0027",
+    "variety": "黄元帅",
+    "yield_kg": 101.3,
+    "quality_rate": "95.6%"
+  },
+  {
+    "sample_id": "S-0028",
+    "variety": "蜜脆",
+    "yield_kg": 56.4,
+    "quality_rate": "91.8%"
+  },
+  {
+    "sample_id": "S-0029",
+    "variety": "国光",
+    "yield_kg": 39.1,
+    "quality_rate": "94.4%"
+  },
+  {
+    "sample_id": "S-0030",
+    "variety": "秦冠",
+    "yield_kg": 172.6,
+    "quality_rate": "93.0%"
+  },
+  {
+    "sample_id": "S-0031",
+    "variety": "红将军",
+    "yield_kg": 195.6,
+    "quality_rate": "89.4%"
+  },
+  {
+    "sample_id": "S-0032",
+    "variety": "乔纳金",
+    "yield_kg": 166.2,
+    "quality_rate": "93.3%"
+  },
+  {
+    "sample_id": "S-0033",
+    "variety": "红富士",
+    "yield_kg": 124.4,
+    "quality_rate": "91.4%"
+  },
+  {
+    "sample_id": "S-0034",
+    "variety": "嘎啦",
+    "yield_kg": 174.2,
+    "quality_rate": "98.2%"
+  },
+  {
+    "sample_id": "S-0035",
+    "variety": "黄元帅",
+    "yield_kg": 111.3,
+    "quality_rate": "94.3%"
+  },
+  {
+    "sample_id": "S-0036",
+    "variety": "蜜脆",
+    "yield_kg": 39.9,
+    "quality_rate": "94.8%"
+  },
+  {
+    "sample_id": "S-0037",
+    "variety": "国光",
+    "yield_kg": 148.5,
+    "quality_rate": "98.9%"
+  },
+  {
+    "sample_id": "S-0038",
+    "variety": "秦冠",
+    "yield_kg": 182.9,
+    "quality_rate": "89.0%"
+  },
+  {
+    "sample_id": "S-0039",
+    "variety": "红将军",
+    "yield_kg": 107.4,
+    "quality_rate": "94.4%"
+  },
+  {
+    "sample_id": "S-0040",
+    "variety": "乔纳金",
+    "yield_kg": 45.1,
+    "quality_rate": "91.5%"
+  },
+  {
+    "sample_id": "S-0041",
+    "variety": "红富士",
+    "yield_kg": 50.2,
+    "quality_rate": "86.6%"
+  },
+  {
+    "sample_id": "S-0042",
+    "variety": "嘎啦",
+    "yield_kg": 33.6,
+    "quality_rate": "95.8%"
+  },
+  {
+    "sample_id": "S-0043",
+    "variety": "黄元帅",
+    "yield_kg": 49.3,
+    "quality_rate": "88.5%"
+  },
+  {
+    "sample_id": "S-0044",
+    "variety": "蜜脆",
+    "yield_kg": 99.4,
+    "quality_rate": "97.2%"
+  },
+  {
+    "sample_id": "S-0045",
+    "variety": "国光",
+    "yield_kg": 46.5,
+    "quality_rate": "91.3%"
+  },
+  {
+    "sample_id": "S-0046",
+    "variety": "秦冠",
+    "yield_kg": 133.9,
+    "quality_rate": "97.4%"
+  },
+  {
+    "sample_id": "S-0047",
+    "variety": "红将军",
+    "yield_kg": 185.5,
+    "quality_rate": "97.1%"
+  },
+  {
+    "sample_id": "S-0048",
+    "variety": "乔纳金",
+    "yield_kg": 91.1,
+    "quality_rate": "90.8%"
+  }
+]

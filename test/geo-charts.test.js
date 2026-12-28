@@ -21,19 +21,19 @@ const run = (name, spec) => { const { rows, profile } = load(name); return prepa
 const inline = (data, spec) => prepare(data, dataset({ data }).profile, spec);
 
 const CASES = {
-  choropleth: ['province_users', { chart: 'choropleth', region: 'province', y: 'users' }],
-  choropleth_world: ['country_traffic', { chart: 'choropleth', region: 'country', y: 'visits', classify: 'quantile' }],
-  tile_map: ['province_users', { chart: 'tile_map', region: 'province', y: 'users' }],
-  map_facet: ['province_quarterly', { chart: 'map_facet', region: 'province', y: 'boxes', facet: 'quarter' }],
-  geo_bubble: ['city_requests', { chart: 'geo_bubble', region: 'city', y: 'requests', color: 'region' }],
-  geo_bubble_cluster: ['box_locations', { chart: 'geo_bubble', lon: 'lon', lat: 'lat', cluster: true }],
-  geo_scatter: ['box_locations', { chart: 'geo_scatter', lon: 'lon', lat: 'lat', color: 'vendor' }],
-  geo_heatmap: ['box_locations', { chart: 'geo_heatmap', lon: 'lon', lat: 'lat' }],
-  geo_grid: ['box_locations', { chart: 'geo_grid', lon: 'lon', lat: 'lat' }],
-  geo_hexbin: ['box_locations', { chart: 'geo_hexbin', lon: 'lon', lat: 'lat', y: 'upload_mbps', aggregate: 'mean' }],
-  od_map: ['od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'requests' }],
-  od_world: ['world_routes', { chart: 'od_map', source: 'from', target: 'to', y: 'gbps' }],
-  geo_path: ['vehicle_tracks', { chart: 'geo_path', series: 'vehicle', x: 'time', lon: 'lon', lat: 'lat' }],
+  choropleth: ['province_museums', { chart: 'choropleth', region: 'province', y: 'museums' }],
+  choropleth_world: ['country_tourism', { chart: 'choropleth', region: 'country', y: 'visitors', classify: 'quantile' }],
+  tile_map: ['province_museums', { chart: 'tile_map', region: 'province', y: 'museums' }],
+  map_facet: ['province_parks', { chart: 'map_facet', region: 'province', y: 'parks', facet: 'quarter' }],
+  geo_bubble: ['city_rides', { chart: 'geo_bubble', region: 'city', y: 'rides', color: 'region' }],
+  geo_bubble_cluster: ['bike_stations', { chart: 'geo_bubble', lon: 'lon', lat: 'lat', cluster: true }],
+  geo_scatter: ['bike_stations', { chart: 'geo_scatter', lon: 'lon', lat: 'lat', color: 'brand' }],
+  geo_heatmap: ['bike_stations', { chart: 'geo_heatmap', lon: 'lon', lat: 'lat' }],
+  geo_grid: ['bike_stations', { chart: 'geo_grid', lon: 'lon', lat: 'lat' }],
+  geo_hexbin: ['bike_stations', { chart: 'geo_hexbin', lon: 'lon', lat: 'lat', y: 'bikes', aggregate: 'mean' }],
+  od_map: ['city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'trips' }],
+  od_world: ['world_flights', { chart: 'od_map', source: 'from', target: 'to', y: 'flights' }],
+  geo_path: ['bike_tracks', { chart: 'geo_path', series: 'bike', x: 'time', lon: 'lon', lat: 'lat' }],
 };
 
 test('10 种地理图表都在目录里，共 58 种', () => {
@@ -112,19 +112,19 @@ test('校验：经纬度写反、缺字段时报错', () => {
 const top = (name, opts = {}) => { const { rows, profile } = load(name); return recommend(profile, rows, opts); };
 
 test('推荐：省名字段自动识别为地理，首选填色地图', () => {
-  const r = top('province_users');
+  const r = top('province_museums');
   assert.equal(r.intent, 'geo');
   assert.equal(r.candidates[0].chart, 'choropleth');
 });
 
 test('推荐：城市名首选气泡地图，两个地名字段首选 OD', () => {
-  assert.equal(top('city_requests').candidates[0].chart, 'geo_bubble');
-  assert.equal(top('od_requests', { intent: 'geo' }).candidates[0].chart, 'od_map');
+  assert.equal(top('city_rides').candidates[0].chart, 'geo_bubble');
+  assert.equal(top('city_trips', { intent: 'geo' }).candidates[0].chart, 'od_map');
 });
 
 test('推荐：4000 个经纬度点首选蜂窝，带时间和 ID 首选轨迹', () => {
-  assert.equal(top('box_locations').candidates[0].chart, 'geo_hexbin');
-  assert.equal(top('vehicle_tracks').candidates[0].chart, 'geo_path');
+  assert.equal(top('bike_stations').candidates[0].chart, 'geo_hexbin');
+  assert.equal(top('bike_tracks').candidates[0].chart, 'geo_path');
 });
 
 test('lint：长尾数据填色提示 quantile', () => {
@@ -145,13 +145,13 @@ test('线动：animate 选项解析与校验', async () => {
 
 test('线动：流动层保留颜色和粗细编码，单车轨迹按段着色', () => {
   const walk = (o, acc = []) => { if (o && typeof o === 'object') { if (o.style?.flow) acc.push(o); (o.children ?? []).forEach((c) => walk(c, acc)); } return acc; };
-  const od = toG2(run('od_requests', { ...CASES.od_map[1], animate: 'comet' }), { width: 480, height: 360 });
+  const od = toG2(run('city_trips', { ...CASES.od_map[1], animate: 'comet' }), { width: 480, height: 360 });
   assert.equal(od.__anim.mode, 'comet');
   const f = walk(od);
   assert.equal(f.length, 1);
   assert.equal(f[0].encode.color, 'v');
   assert.equal(f[0].encode.size, 'v');
-  const one = toG2(run('vehicle_tracks', { ...CASES.geo_path[1], topN: 1, animate: true }), { width: 480, height: 360 });
+  const one = toG2(run('bike_tracks', { ...CASES.geo_path[1], topN: 1, animate: true }), { width: 480, height: 360 });
   const g = walk(one)[0];
   assert.equal(g.style.flowChain, 1);
   assert.equal(g.encode.color, 't');
@@ -190,7 +190,7 @@ test('线动：base: false 只隐藏底线', async () => {
   assert.throws(() => animOptions({ base: 'no' }), /base/);
   const g = toG2(run(...CASES.od_map), { width: 480, height: 360 });
   assert.equal(JSON.stringify(g).includes('flowBase'), false);
-  const a = toG2(run('od_requests', { ...CASES.od_map[1], animate: { base: false } }), { width: 480, height: 360 });
+  const a = toG2(run('city_trips', { ...CASES.od_map[1], animate: { base: false } }), { width: 480, height: 360 });
   assert.equal(a.__anim.base, false);
   assert.ok(JSON.stringify(a).includes('"flowBase":1'));
 });

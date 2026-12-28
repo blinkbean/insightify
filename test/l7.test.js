@@ -17,45 +17,45 @@ const run = (name, spec) => { const { rows, profile } = dataset({ path: F[name] 
 const types = (cfg) => cfg.layers.map((l) => l.type);
 
 test('od_map：平面弧线 / 3D 弧线 / 流光', () => {
-  const flat = run('od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'requests' });
+  const flat = run('city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'trips' });
   assert.deepEqual(types(flat).slice(0, 4), ['polygon', 'polygon', 'polygon', 'line']);
   assert.equal(flat.pitch, 0);
-  const arc = run('od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'requests', animate: 'comet', l7: { arcHeight: 0.3 } });
+  const arc = run('city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'trips', animate: 'comet', l7: { arcHeight: 0.3 } });
   const flow = arc.layers.find((l) => l.id === 'od-flow');
   assert.equal(flow.type, 'arc');
   assert.equal(flow.arcHeight, 0.3);
   assert.ok(flow.strokeAnimation.duration > 0);
   assert.equal(arc.pitch, 45);
-  const nobase = run('od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'requests', animate: { mode: 'dash', base: false } });
+  const nobase = run('city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', y: 'trips', animate: { mode: 'dash', base: false } });
   assert.ok(!nobase.layers.some((l) => l.id === 'od-base'));
   assert.ok(nobase.layers.find((l) => l.id === 'od-flow').pickable);
 });
 
 test('geo_path：animate 用 trips 回放，时间戳和点数一致', () => {
-  const cfg = run('vehicle_tracks', { chart: 'geo_path', series: 'vehicle', x: 'time', lon: 'lon', lat: 'lat', animate: true });
+  const cfg = run('bike_tracks', { chart: 'geo_path', series: 'bike', x: 'time', lon: 'lon', lat: 'lat', animate: true });
   const trips = cfg.layers.find((l) => l.type === 'trips');
   for (const f of trips.data.features) assert.equal(f.properties.timestamps.length, f.geometry.coordinates.length);
   assert.equal(cfg.legend.type, 'items');
 });
 
 test('填色、蜂窝、热力、气泡都能生成，挤出和暗色生效', () => {
-  const ch = run('province_users', { chart: 'choropleth', region: 'province', y: 'users', l7: { extrude: true }, theme: 'dark' });
+  const ch = run('province_museums', { chart: 'choropleth', region: 'province', y: 'museums', l7: { extrude: true }, theme: 'dark' });
   assert.ok(ch.layers.find((l) => l.id === 'fill').extruded);
   assert.equal(ch.bg, '#16181d');
-  assert.ok(types(run('box_locations', { chart: 'geo_hexbin', lon: 'lon', lat: 'lat' })).includes('polygon'));
-  assert.ok(types(run('box_locations', { chart: 'geo_heatmap', lon: 'lon', lat: 'lat' })).includes('heatmap'));
-  const b = run('city_requests', { chart: 'geo_bubble', region: 'city', y: 'requests', color: 'region', l7: { pulse: true } });
+  assert.ok(types(run('bike_stations', { chart: 'geo_hexbin', lon: 'lon', lat: 'lat' })).includes('polygon'));
+  assert.ok(types(run('bike_stations', { chart: 'geo_heatmap', lon: 'lon', lat: 'lat' })).includes('heatmap'));
+  const b = run('city_rides', { chart: 'geo_bubble', region: 'city', y: 'rides', color: 'region', l7: { pulse: true } });
   assert.ok(b.layers.find((l) => l.id === 'points').pulse);
 });
 
 test('选项校验', () => {
-  assert.throws(() => run('od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', l7: { arcHeight: 2 } }), /arcHeight/);
-  assert.throws(() => run('od_requests', { chart: 'od_map', source: 'src_city', target: 'dst_city', l7: { foo: 1 } }), /l7 选项/);
-  assert.throws(() => run('province_users', { chart: 'tile_map', region: 'province', y: 'users' }), /还没有 L7 版本/);
+  assert.throws(() => run('city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', l7: { arcHeight: 2 } }), /arcHeight/);
+  assert.throws(() => run('city_trips', { chart: 'od_map', source: 'src_city', target: 'dst_city', l7: { foo: 1 } }), /l7 选项/);
+  assert.throws(() => run('province_museums', { chart: 'tile_map', region: 'province', y: 'museums' }), /还没有 L7 版本/);
 });
 
 test('render_chart：engine l7 出 L7 HTML，PNG 仍是 G2；非地理图表报错', async () => {
-  const r = await renderTool({ path: F.od_requests, spec: { chart: 'od_map', source: 'src_city', target: 'dst_city', engine: 'l7', animate: true }, format: 'both', outDir: out, name: 'od' });
+  const r = await renderTool({ path: F.city_trips, spec: { chart: 'od_map', source: 'src_city', target: 'dst_city', engine: 'l7', animate: true }, format: 'both', outDir: out, name: 'od' });
   const html = readFileSync(r.result.files.html, 'utf8');
   assert.match(html, /mountL7/);
   assert.ok(!html.includes('G2.Chart'));

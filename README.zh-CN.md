@@ -70,7 +70,8 @@ node src/cli-full.js render --path /绝对路径/data.csv \
   --format both --out-dir output --name demo
 ```
 
-结果 JSON 中的 `files.html` / `files.png` 即输出路径；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。
+- 结果 JSON 中的 `files.html` / `files.png` 即输出路径；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。
+- **预览 HTML**：直接用浏览器打开 `files.html`（离线单文件）。在 `render` 后加 `--open` 可自动拉起默认浏览器（macOS `open`、Linux `xdg-open`、Windows `start`）。无桌面/远程环境可用静态服务器：`python3 -m http.server -d output 8000`，然后访问 `http://<主机>:8000/<name>.html`；MCP 客户端也可用返回的 `embed.html`（iframe 片段）嵌入页面。
 
 ### 4. 接入 Agent（Skill）
 
@@ -130,7 +131,7 @@ open gallery/index.html
 - **数据画像**：两份示例数据的字段识别结果。
 - **可读性检查**：lint 报警前后的对比。
 
-示例数据由 `scripts/gen-examples.js` 生成到 `examples/data/`（18 份 CSV，固定随机种子），全部是合成数据，只用于演示。
+示例数据由 `scripts/gen-examples.js` 生成到 `examples/data/`（44 份 CSV，覆盖图书馆、咖啡店、课程、气象、共享单车、果园等中性场景，固定随机种子），全部是合成数据，只用于演示。
 
 ## 支持的图表
 
@@ -265,64 +266,64 @@ open gallery/index.html
 <!-- scenes:start -->
 | 图表 | 名称 | 适用场景 | 字段通道 | 示例数据 |
 |---|---|---|---|---|
-| `line` | 折线图 | 趋势：数值随时间或有序维度变化，系列 ≤ 8 | x，y，color（可选） | `hourly_bandwidth` 三个大区一天 24 小时的带宽，晚高峰在 21 点 |
-| `area` | 面积图 | 趋势 + 构成：有 color 时默认堆叠（stack: false 可关闭） | x，y，color（可选） | `monthly_traffic` 四类业务 12 个月的流量 |
-| `smallmultiples_line` | 分面折线图 | 系列量级差大或系列较多（≤ 12）：每个系列一行，纵轴独立 | x，y，facet | `products_daily` 五个产品 30 天的 DAU，量级相差两千多倍 |
-| `sparkline` | 迷你图 | 很多系列只看走势和最新值，每行一条小折线 | x，y，facet | `products_daily` 五个产品 30 天的 DAU，量级相差两千多倍 |
-| `dual_axis` | 双轴图 | 两个量纲不同的指标（如数量和比率）随同一维度变化；只用于 2 个指标 | x，y，y2 | `monthly_revenue` 12 个月的营收（万元）和环比增长率 |
-| `candlestick` | K 线图 | 开盘、收盘、最高、最低四个价格随时间变化 | x，open，close，high，low | `stock_daily` 40 个交易日的开盘、收盘、最高、最低价 |
-| `helix` | 螺旋图 | 很长的时间序列（≥ 100 个点），每圈一个周期，看周期规律 | x，y | `hourly_requests` 7 天每小时的请求量（万次），每天晚高峰，周末更高 |
-| `step_line` | 阶梯线图 | 数值按档位跳变（配额、价格、状态），两次变化之间保持不变 | x，y，color（可选） | `plan_quota` 两档套餐 90 天的带宽配额（TB），按档位调整 |
-| `confidence_band` | 置信带折线图 | 趋势加上下区间（预测区间、分位数带） | x，y，low（可选），high（可选），color（可选） | `dau_forecast` 未来 45 天 DAU 预测（万）及 80% 预测区间，越往后越宽 |
-| `calendar_heatmap` | 日历热力图 | 按天的数值，看星期规律和特殊日期（≥ 4 周） | x，y | `daily_active` 20 周的每日活跃用户（万），周末高、国庆长假明显更高 |
-| `column` | 柱状图 | 对比：类别 ≤ 12 且标签短 | x，y | `quarterly_revenue` 三个大区四个季度的营收（万元） |
-| `bar` | 条形图 | 对比 / 排名：类别多或标签长 | x，y | `city_users` 15 个城市的用户数，文件里是乱序 |
-| `grouped_column` | 分组柱状图 | 两个维度的对比，分组 ≤ 6 | x，y，color | `quarterly_revenue` 三个大区四个季度的营收（万元） |
-| `stacked_column` | 堆叠柱状图 | 对比总量，同时看构成 | x，y，color | `weekday_device` 一周七天各设备的会话数（万次），周末电视明显增加 |
-| `radar` | 雷达图 | 多指标综合画像对比：指标 3~10 个、对象 ≤ 5 个，指标量纲一致 | x，y，color（可选） | `vendor_scores` 三家厂商在 6 个维度上的评分（0~100） |
-| `radial_bar` | 径向条形图 | 类别 ≤ 12 的排名，比条形图紧凑 | x，y | `city_users` 15 个城市的用户数，文件里是乱序 |
-| `dumbbell` | 哑铃图 | 每个类别两个状态的前后对比（如改造前后） | x，from，to | `region_latency` 8 个大区调度优化前后的平均延迟（ms） |
-| `lollipop` | 棒棒糖图 | 类别较多（10~30 个）的排名，比条形图更轻 | x，y | `city_users` 15 个城市的用户数，文件里是乱序 |
-| `slope` | 坡度图 | 两个时期之间各对象的变化和排位 | x，y，color | `vendor_bandwidth_yoy` 8 家厂商 2025 和 2026 年的日均带宽（Tbps） |
-| `bump` | 排名变化图 | 各对象排名随时间的变化，不关心具体数值 | x，y，color | `app_downloads_weekly` 6 个应用 10 周的下载量（万），排名交替变化 |
-| `bullet` | 子弹图 | 多个类别的实际值对比目标值 | x，y，target，range（可选） | `region_targets` 6 个大区的营收实际值、目标值和满刻度（万元） |
-| `pie` | 饼图 | 构成：切片 ≤ 6，值非负 | x，y | `os_share` 用户操作系统分布（万人） |
-| `donut` | 环图 | 构成：切片 ≤ 6，值非负 | x，y | `traffic_source` 8 个访问来源，donut 只保留前 5 个 |
-| `rose` | 玫瑰图 | 构成，类别 6~16 个且大小差异明显 | x，y | `province_orders` 12 个省份的订单量 |
-| `treemap` | 矩形树图 | 层级构成，部分很多（> 8 个） | x，y，color（可选） | `category_sales` 4 个大类、20 个品类的销售额（万元） |
-| `waterfall` | 瀑布图 | 从期初到期末的增减拆解 | x，y | `profit_bridge` 从上月利润到本月利润的增减项（万元） |
-| `sunburst` | 旭日图 | 两层层级构成：内圈上层分组，外圈明细 | x，color，y | `category_sales` 4 个大类、20 个品类的销售额（万元） |
-| `venn` | 韦恩图 | 2~3 个集合的大小和交集 | x，y | `user_overlap` 点播、直播、会员三类用户的规模和重叠（万人），交集用 & 连接 |
-| `wordcloud` | 词云 | 关键词频次，字号表示权重 | x，y | `search_terms` 40 个搜索热词及搜索次数 |
-| `percent_stacked_column` | 百分比堆叠柱状图 | 只看构成比例、不看总量：每根柱子都是 100% | x，y，color | `weekday_device` 一周七天各设备的会话数（万次），周末电视明显增加 |
-| `percent_area` | 百分比面积图 | 构成比例随时间的变化，不看总量 | x，y，color | `monthly_traffic` 四类业务 12 个月的流量 |
-| `pareto` | 帕累托图 | 找出贡献大部分的少数类别（二八分析） | x，y | `error_codes` 15 种错误码的发生次数，少数几种占了大部分 |
-| `histogram` | 直方图 | 单个数值的分布 | x | `latency` 5 个大区各 400 次请求的延迟（ms），右偏分布 |
-| `boxplot` | 箱线图 | 多组数值的分布对比 | x（可选），y | `latency` 5 个大区各 400 次请求的延迟（ms），右偏分布 |
-| `violin` | 小提琴图 | 多组分布形态对比（多峰、偏斜），每组样本 ≥ 30 | x（可选），y | `box_upload` 三家厂商各 80 台盒子的上行带宽（Mbps），其中一家是双峰 |
-| `beeswarm` | 蜂群图 | 样本不多（≤ 600）时看每个点的分布 | x（可选），y，color（可选） | `box_upload` 三家厂商各 80 台盒子的上行带宽（Mbps），其中一家是双峰 |
-| `error_bar` | 误差线图 | 各组均值及其不确定性（置信区间、标准差） | x，y，low（可选），high（可选） | `latency` 5 个大区各 400 次请求的延迟（ms），右偏分布 |
-| `density_heatmap` | 密度热力图 | 大量点的二维密度形状 | x，y，value（可选） | `sessions` 3000 个会话的时长（分钟）和浏览页数，有两类用户 |
-| `scatter` | 散点图 | 两个数值之间的关系 | x，y，color（可选），size（可选） | `price_sales` 300 个 SKU 的价格与销量；sku 是标识符，画像会识别为 id |
-| `heatmap` | 热力图 | 两个维度交叉的数值矩阵 | x，y，value | `activity` 一周 7 天 × 24 小时的活跃用户 |
-| `sankey` | 桑基图 | 流向：来源 → 去向的数量分配，可多级 | source，target，value | `traffic_flow` 来源 → 落地页 → 结果的三级流向（每个节点流入等于流出） |
-| `parallel` | 平行坐标 | 3~8 个数值维度的整体模式和分组差异 | dims，color（可选） | `box_metrics` 150 台盒子的带宽、延迟、丢包率、在线时长；box_id 是标识符 |
-| `bubble` | 气泡图 | 三个数值的关系：横轴、纵轴、气泡大小 | x，y，size，color（可选），label（可选） | `city_metrics` 12 个城市的用户数（万）、ARPU（元）和同比增长（%） |
+| `line` | 折线图 | 趋势：数值随时间或有序维度变化，系列 ≤ 8 | x，y，color（可选） | `library_hours` 图书馆三个楼层一天 24 小时的入馆人次，下午高峰在 16 点 |
+| `area` | 面积图 | 趋势 + 构成：有 color 时默认堆叠（stack: false 可关闭） | x，y，color（可选） | `monthly_sales` 咖啡店四类饮品 12 个月的销量（杯） |
+| `smallmultiples_line` | 分面折线图 | 系列量级差大或系列较多（≤ 12）：每个系列一行，纵轴独立 | x，y，facet | `courses_daily` 五门课程 30 天的学习人数，量级相差两千多倍 |
+| `sparkline` | 迷你图 | 很多系列只看走势和最新值，每行一条小折线 | x，y，facet | `courses_daily` 五门课程 30 天的学习人数，量级相差两千多倍 |
+| `dual_axis` | 双轴图 | 两个量纲不同的指标（如数量和比率）随同一维度变化；只用于 2 个指标 | x，y，y2 | `monthly_revenue` 书店 12 个月的营收（万元）和环比增长率 |
+| `candlestick` | K 线图 | 开盘、收盘、最高、最低四个价格随时间变化 | x，open，close，high，low | `stock_daily` 合成价格指数 40 个交易日的开盘、收盘、最高、最低价 |
+| `helix` | 螺旋图 | 很长的时间序列（≥ 100 个点），每圈一个周期，看周期规律 | x，y | `museum_hourly` 7 天每小时的入馆人次（千人次），每天下午高峰，周末更高 |
+| `step_line` | 阶梯线图 | 数值按档位跳变（配额、价格、状态），两次变化之间保持不变 | x，y，color（可选） | `reading_quota` 图书馆两档借阅卡 90 天的借阅额度（本），按档位调整 |
+| `confidence_band` | 置信带折线图 | 趋势加上下区间（预测区间、分位数带） | x，y，low（可选），high（可选），color（可选） | `temp_forecast` 未来 45 天气温预测（℃）及 80% 预测区间，越往后越宽 |
+| `calendar_heatmap` | 日历热力图 | 按天的数值，看星期规律和特殊日期（≥ 4 周） | x，y | `museum_daily` 20 周的每日参观人数（千人次），周末高、国庆长假明显更高 |
+| `column` | 柱状图 | 对比：类别 ≤ 12 且标签短 | x，y | `quarterly_revenue` 三家书店四个季度的营收（万元） |
+| `bar` | 条形图 | 对比 / 排名：类别多或标签长 | x，y | `city_parks` 15 个城市公园年接待游客（万人次），文件里是乱序 |
+| `grouped_column` | 分组柱状图 | 两个维度的对比，分组 ≤ 6 | x，y，color | `quarterly_revenue` 三家书店四个季度的营收（万元） |
+| `stacked_column` | 堆叠柱状图 | 对比总量，同时看构成 | x，y，color | `library_weekday` 一周七天各区域的入馆人次，周末活动区明显增加 |
+| `radar` | 雷达图 | 多指标综合画像对比：指标 3~10 个、对象 ≤ 5 个，指标量纲一致 | x，y，color（可选） | `cafe_scores` 三家咖啡馆在 6 个维度上的评分（0~100） |
+| `radial_bar` | 径向条形图 | 类别 ≤ 12 的排名，比条形图紧凑 | x，y | `city_parks` 15 个城市公园年接待游客（万人次），文件里是乱序 |
+| `dumbbell` | 哑铃图 | 每个类别两个状态的前后对比（如改造前后） | x，from，to | `class_scores` 8 个班级教学方法调整前后的平均成绩（分） |
+| `lollipop` | 棒棒糖图 | 类别较多（10~30 个）的排名，比条形图更轻 | x，y | `city_parks` 15 个城市公园年接待游客（万人次），文件里是乱序 |
+| `slope` | 坡度图 | 两个时期之间各对象的变化和排位 | x，y，color | `tea_brands` 8 家茶饮品牌 2025 和 2026 年的门店数（家） |
+| `bump` | 排名变化图 | 各对象排名随时间的变化，不关心具体数值 | x，y，color | `library_rank` 6 本书 10 周的借阅量（册），排名交替变化 |
+| `bullet` | 子弹图 | 多个类别的实际值对比目标值 | x，y，target，range（可选） | `store_targets` 6 家门店的营收实际值、目标值和满刻度（万元） |
+| `pie` | 饼图 | 构成：切片 ≤ 6，值非负 | x，y | `reading_share` 图书馆四类藏书数量（册） |
+| `donut` | 环图 | 构成：切片 ≤ 6，值非负 | x，y | `visitor_sources` 8 个预约来源，donut 只保留前 5 个 |
+| `rose` | 玫瑰图 | 构成，类别 6~16 个且大小差异明显 | x，y | `province_museums` 各省博物馆数量（家），东部沿海多、西部少；台湾、港澳没有数据 |
+| `treemap` | 矩形树图 | 层级构成，部分很多（> 8 个） | x，y，color（可选） | `category_sales` 超市 4 个大类、20 个品类的销售额（万元） |
+| `waterfall` | 瀑布图 | 从期初到期末的增减拆解 | x，y | `profit_bridge` 咖啡店从上月结余到本月结余的增减项（万元） |
+| `sunburst` | 旭日图 | 两层层级构成：内圈上层分组，外圈明细 | x，color，y | `category_sales` 超市 4 个大类、20 个品类的销售额（万元） |
+| `venn` | 韦恩图 | 2~3 个集合的大小和交集 | x，y | `course_overlap` 文学、编程、艺术三类选修课的学生规模和重叠（人），交集用 & 连接 |
+| `wordcloud` | 词云 | 关键词频次，字号表示权重 | x，y | `library_keywords` 40 个馆藏检索热词及检索次数 |
+| `percent_stacked_column` | 百分比堆叠柱状图 | 只看构成比例、不看总量：每根柱子都是 100% | x，y，color | `library_weekday` 一周七天各区域的入馆人次，周末活动区明显增加 |
+| `percent_area` | 百分比面积图 | 构成比例随时间的变化，不看总量 | x，y，color | `monthly_sales` 咖啡店四类饮品 12 个月的销量（杯） |
+| `pareto` | 帕累托图 | 找出贡献大部分的少数类别（二八分析） | x，y | `complaints` 15 种场馆服务反馈问题的次数，少数几类占了大部分 |
+| `histogram` | 直方图 | 单个数值的分布 | x | `reading_time` 5 个班级各 400 名学生的每日阅读时长（分钟），右偏分布 |
+| `boxplot` | 箱线图 | 多组数值的分布对比 | x（可选），y | `reading_time` 5 个班级各 400 名学生的每日阅读时长（分钟），右偏分布 |
+| `violin` | 小提琴图 | 多组分布形态对比（多峰、偏斜），每组样本 ≥ 30 | x（可选），y | `orchard_weight` 三个品种各 80 个橙子的单果重量（克），其中一个品种呈双峰 |
+| `beeswarm` | 蜂群图 | 样本不多（≤ 600）时看每个点的分布 | x（可选），y，color（可选） | `orchard_weight` 三个品种各 80 个橙子的单果重量（克），其中一个品种呈双峰 |
+| `error_bar` | 误差线图 | 各组均值及其不确定性（置信区间、标准差） | x，y，low（可选），high（可选） | `reading_time` 5 个班级各 400 名学生的每日阅读时长（分钟），右偏分布 |
+| `density_heatmap` | 密度热力图 | 大量点的二维密度形状 | x，y，value（可选） | `reading_sessions` 3000 次阅读会话的时长（分钟）和阅读页数，有两类读者 |
+| `scatter` | 散点图 | 两个数值之间的关系 | x，y，color（可选），size（可选） | `book_sales` 300 本图书的定价与销量；book_id 是标识符，画像会识别为 id |
+| `heatmap` | 热力图 | 两个维度交叉的数值矩阵 | x，y，value | `cafe_activity` 一周 7 天 × 24 小时的咖啡馆客流 |
+| `sankey` | 桑基图 | 流向：来源 → 去向的数量分配，可多级 | source，target，value | `visitor_flow` 预约来源 → 展厅 → 去向的三级流向（每个节点流入等于流出） |
+| `parallel` | 平行坐标 | 3~8 个数值维度的整体模式和分组差异 | dims，color（可选） | `orchard_samples` 150 个果园样点的甜度、酸度、单果重和含水率；sample_id 是标识符 |
+| `bubble` | 气泡图 | 三个数值的关系：横轴、纵轴、气泡大小 | x，y，size，color（可选），label（可选） | `city_green` 12 个城市的绿化率（%）、常住人口（万）和公园数量（个） |
 | `vector` | 向量场 | 二维位置上的方向和大小（风场、流向） | x，y，rotate，size | `wind_field` 12 × 8 网格上的风向（度）和风速（m/s），绕一个低压中心旋转 |
-| `funnel` | 漏斗图 | 流程逐级转化，阶段按流程顺序排列 | x，y | `funnel` 从曝光到支付的六个阶段 |
-| `gauge` | 仪表盘 | 单个 KPI 相对满刻度的完成度 | y | `completion` 季度目标完成率，一行一个百分比字符串 |
-| `liquid` | 水波图 | 单个比例指标（完成率、占用率） | y | `completion` 季度目标完成率，一行一个百分比字符串 |
-| `gantt` | 甘特图 | 任务或事件的起止时间和重叠 | x，start，end，color（可选） | `release_plan` 一个版本的 8 项任务、负责组和起止日期 |
-| `choropleth` | 分级填色地图 | 各省 / 各国的数值对比；市名自动汇总到省 | region，y（可选） | `province_users` 各省用户数（万人），沿海高、西部低；台湾、港澳没有数据 |
-| `tile_map` | 方格地图 | 各省数值对比，每省一样大，京津沪不会因为面积小看不见 | region，y（可选） | `province_users` 各省用户数（万人），沿海高、西部低；台湾、港澳没有数据 |
-| `map_facet` | 分面地图 | 同一指标在 2~4 个时期或分组下的地区分布对比，共用色标 | region，y（可选），facet | `province_quarterly` 各省盒子数，2026 Q1 ~ Q4；西部省份逐季增长更快 |
-| `geo_bubble` | 气泡地图 | 各地的量，用气泡面积表示；经纬度点多时 cluster 聚合 | region（可选），lon（可选），lat（可选），y（可选），color（可选），label（可选） | `city_requests` 30 个城市的请求量（万次）与所属大区 |
-| `geo_scatter` | 散点地图 | 每个点一个位置（设备、门店），看分布范围；超过 2 万点抽样 | lon（可选），lat（可选），region（可选），color（可选） | `box_locations` 4000 台盒子的经纬度，集中在几个城市群；厂商 4 家 |
-| `geo_heatmap` | 热力地图 | 大量点的聚集区域，只看相对密度 | lon，lat，y（可选） | `box_locations` 4000 台盒子的经纬度，集中在几个城市群；厂商 4 家 |
-| `geo_grid` | 网格热力地图 | 按经纬度方格统计点数或数值，有刻度；已分好格的栅格数据也可直接画 | lon，lat，y（可选） | `box_locations` 4000 台盒子的经纬度，集中在几个城市群；厂商 4 家 |
-| `geo_hexbin` | 蜂窝热力地图 | 按六边形格子统计点数或数值，比方格更少方向偏差 | lon，lat，y（可选） | `box_locations` 4000 台盒子的经纬度，集中在几个城市群；厂商 4 家 |
-| `od_map` | OD 流向图 | 起点 → 终点的流量（请求、调度、迁移），弧线粗细和颜色表示大小 | source（可选），target（可选），lon（可选），lat（可选），lon2（可选），lat2（可选），y（可选） | `od_requests` 跨城调度请求：源城市 → 目标城市，按天明细 |
-| `geo_path` | 轨迹地图 | 按时间顺序的移动路线；单条轨迹用颜色表示时间先后 | series，x，lon，lat | `vehicle_tracks` 3 辆巡检车一天的 GPS 轨迹（上海，每 5 分钟一个点） |
+| `funnel` | 漏斗图 | 流程逐级转化，阶段按流程顺序排列 | x，y | `funnel` 课程从浏览到结课的六个阶段 |
+| `gauge` | 仪表盘 | 单个 KPI 相对满刻度的完成度 | y | `completion` 年度阅读目标完成率，一行一个百分比字符串 |
+| `liquid` | 水波图 | 单个比例指标（完成率、占用率） | y | `completion` 年度阅读目标完成率，一行一个百分比字符串 |
+| `gantt` | 甘特图 | 任务或事件的起止时间和重叠 | x，start，end，color（可选） | `event_plan` 一场户外音乐节的 8 项筹备任务、负责组和起止日期 |
+| `choropleth` | 分级填色地图 | 各省 / 各国的数值对比；市名自动汇总到省 | region，y（可选） | `province_museums` 各省博物馆数量（家），东部沿海多、西部少；台湾、港澳没有数据 |
+| `tile_map` | 方格地图 | 各省数值对比，每省一样大，京津沪不会因为面积小看不见 | region，y（可选） | `province_museums` 各省博物馆数量（家），东部沿海多、西部少；台湾、港澳没有数据 |
+| `map_facet` | 分面地图 | 同一指标在 2~4 个时期或分组下的地区分布对比，共用色标 | region，y（可选），facet | `province_parks` 各省新建口袋公园数量，2026 Q1 ~ Q4；西部省份逐季增长更快 |
+| `geo_bubble` | 气泡地图 | 各地的量，用气泡面积表示；经纬度点多时 cluster 聚合 | region（可选），lon（可选），lat（可选），y（可选），color（可选），label（可选） | `city_rides` 30 个城市的共享单车骑行量（万次）与所属区域 |
+| `geo_scatter` | 散点地图 | 每个点一个位置（站点、门店、设施），看分布范围；超过 2 万点抽样 | lon（可选），lat（可选），region（可选），color（可选） | `bike_stations` 4000 个共享单车站点的经纬度，集中在几个城市群；4 个品牌 |
+| `geo_heatmap` | 热力地图 | 大量点的聚集区域，只看相对密度 | lon，lat，y（可选） | `bike_stations` 4000 个共享单车站点的经纬度，集中在几个城市群；4 个品牌 |
+| `geo_grid` | 网格热力地图 | 按经纬度方格统计点数或数值，有刻度；已分好格的栅格数据也可直接画 | lon，lat，y（可选） | `bike_stations` 4000 个共享单车站点的经纬度，集中在几个城市群；4 个品牌 |
+| `geo_hexbin` | 蜂窝热力地图 | 按六边形格子统计点数或数值，比方格更少方向偏差 | lon，lat，y（可选） | `bike_stations` 4000 个共享单车站点的经纬度，集中在几个城市群；4 个品牌 |
+| `od_map` | OD 流向图 | 起点 → 终点的流量（出行、货运、迁移），弧线粗细和颜色表示大小 | source（可选），target（可选），lon（可选），lat（可选），lon2（可选），lat2（可选），y（可选） | `city_trips` 跨城出行量：源城市 → 目标城市，按天明细 |
+| `geo_path` | 轨迹地图 | 按时间顺序的移动路线；单条轨迹用颜色表示时间先后 | series，x，lon，lat | `bike_tracks` 3 辆共享单车一天的骑行轨迹（杭州，每 5 分钟一个点） |
 <!-- scenes:end -->
 
 ## 工具
@@ -407,7 +408,7 @@ open gallery/index.html
   "x": "date",
   "y": "margin",
   "calc": { "profit": "revenue - cost", "margin": "round(profit / revenue * 100, 1)" },
-  "filter": { "field": "region", "in": ["华东", "华南"] }
+  "filter": { "field": "subject", "in": ["数学", "艺术"] }
 }
 ```
 
@@ -415,9 +416,9 @@ open gallery/index.html
 
 ```json
 { "field": "date", "gte": "2026-12-05", "lte": "2026-12-07" }
-[{ "field": "region", "ne": "华南" }, { "field": "requests", "gte": 1000 }]
-{ "or": [{ "field": "region", "eq": "华东" }, { "field": "region", "eq": "华北" }] }
-"requests >= 1000 && region == '华东'"
+[{ "field": "subject", "ne": "数学" }, { "field": "score", "gte": 80 }]
+{ "or": [{ "field": "subject", "eq": "数学" }, { "field": "subject", "eq": "艺术" }] }
+"score >= 80 && subject == '数学'"
 ```
 
 - 运算符：`eq` `ne` `gt` `gte` `lt` `lte` `in` `notIn` `contains` `between`（`between` 值为 `[下界, 上界]`）。条件对象可写多个运算符（且）；数组是且；`{ and: [...] }` / `{ or: [...] }` 可嵌套；字符串是表达式。

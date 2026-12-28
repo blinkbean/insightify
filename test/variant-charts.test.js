@@ -19,18 +19,18 @@ const load = (name) => dataset({ path: F[name] });
 const run = (name, spec) => { const { rows, profile } = load(name); return prepare(rows, profile, spec); };
 
 const CASES = {
-  percent_stacked_column: ['weekday_device', { chart: 'percent_stacked_column', x: 'weekday', y: 'sessions', color: 'device' }],
-  percent_area: ['monthly_traffic', { chart: 'percent_area', x: 'month', y: 'traffic_tb', color: 'channel' }],
-  step_line: ['plan_quota', { chart: 'step_line', x: 'date', y: 'quota_tb', color: 'plan' }],
-  lollipop: ['city_users', { chart: 'lollipop', x: 'city', y: 'users' }],
-  bubble: ['city_metrics', { chart: 'bubble', x: 'arpu', y: 'growth', size: 'users_w', color: 'region', label: 'city' }],
-  pareto: ['error_codes', { chart: 'pareto', x: 'code', y: 'count' }],
-  error_bar: ['latency', { chart: 'error_bar', x: 'region', y: 'latency_ms' }],
-  confidence_band: ['dau_forecast', { chart: 'confidence_band', x: 'date', y: 'forecast', low: 'low', high: 'high' }],
-  slope: ['vendor_bandwidth_yoy', { chart: 'slope', x: 'year', y: 'bandwidth_tbps', color: 'vendor' }],
-  bump: ['app_downloads_weekly', { chart: 'bump', x: 'week', y: 'downloads', color: 'app' }],
-  calendar_heatmap: ['daily_active', { chart: 'calendar_heatmap', x: 'date', y: 'active' }],
-  gantt: ['release_plan', { chart: 'gantt', x: 'task', start: 'start', end: 'end', color: 'team' }],
+  percent_stacked_column: ['library_weekday', { chart: 'percent_stacked_column', x: 'weekday', y: 'visits', color: 'area' }],
+  percent_area: ['monthly_sales', { chart: 'percent_area', x: 'month', y: 'cups', color: 'drink' }],
+  step_line: ['reading_quota', { chart: 'step_line', x: 'date', y: 'quota_books', color: 'plan' }],
+  lollipop: ['city_parks', { chart: 'lollipop', x: 'city', y: 'visitors' }],
+  bubble: ['city_green', { chart: 'bubble', x: 'green_rate', y: 'population_w', size: 'parks', color: 'region', label: 'city' }],
+  pareto: ['complaints', { chart: 'pareto', x: 'issue', y: 'count' }],
+  error_bar: ['reading_time', { chart: 'error_bar', x: 'group', y: 'minutes' }],
+  confidence_band: ['temp_forecast', { chart: 'confidence_band', x: 'date', y: 'forecast', low: 'low', high: 'high' }],
+  slope: ['tea_brands', { chart: 'slope', x: 'year', y: 'stores', color: 'brand' }],
+  bump: ['library_rank', { chart: 'bump', x: 'week', y: 'borrows', color: 'book' }],
+  calendar_heatmap: ['museum_daily', { chart: 'calendar_heatmap', x: 'date', y: 'visitors' }],
+  gantt: ['event_plan', { chart: 'gantt', x: 'task', start: 'start', end: 'end', color: 'team' }],
 };
 
 test('12 种变体都在目录里', () => {
@@ -94,30 +94,30 @@ test('整理：日历热力图按天一格并标出星期', () => {
 const top = (name, opts) => { const { rows, profile } = load(name); return recommend(profile, rows, opts).candidates.map((c) => c.chart); };
 
 test('推荐：带上下界字段的趋势首选置信带', () => {
-  assert.equal(top('dau_forecast', { intent: 'trend', fields: { y: 'forecast' } })[0], 'confidence_band');
+  assert.equal(top('temp_forecast', { intent: 'trend', fields: { y: 'forecast' } })[0], 'confidence_band');
 });
 
 test('推荐：只有两个时期首选坡度图', () => {
-  assert.equal(top('vendor_bandwidth_yoy', { intent: 'trend', fields: { y: 'bandwidth_tbps', color: 'vendor' } })[0], 'slope');
+  assert.equal(top('tea_brands', { intent: 'trend', fields: { y: 'stores', color: 'brand' } })[0], 'slope');
 });
 
 test('推荐：取值档位少的趋势候选里有阶梯线', () => {
-  assert.ok(top('plan_quota', { intent: 'trend' }).includes('step_line'));
+  assert.ok(top('reading_quota', { intent: 'trend' }).includes('step_line'));
 });
 
 test('推荐：两个时间字段 + 任务自动识别为排期', () => {
-  const { rows, profile } = load('release_plan');
+  const { rows, profile } = load('event_plan');
   const r = recommend(profile, rows, {});
   assert.equal(r.intent, 'schedule');
   assert.equal(r.candidates[0].chart, 'gantt');
 });
 
 test('推荐：带分组的构成首选百分比堆叠柱', () => {
-  assert.equal(top('weekday_device', { intent: 'composition', fields: { x: 'weekday', color: 'device', y: 'sessions' } })[0], 'percent_stacked_column');
+  assert.equal(top('library_weekday', { intent: 'composition', fields: { x: 'weekday', color: 'area', y: 'visits' } })[0], 'percent_stacked_column');
 });
 
 test('推荐：三个数值字段的相关候选里有气泡图', () => {
-  assert.ok(top('city_metrics', { intent: 'correlation', fields: { y: ['arpu', 'growth'] } }).includes('bubble'));
+  assert.ok(top('city_green', { intent: 'correlation', fields: { y: ['green_rate', 'parks'] } }).includes('bubble'));
 });
 
 test('lint：天数太少的日历热力图报警', () => {

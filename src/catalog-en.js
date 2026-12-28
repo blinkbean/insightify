@@ -72,11 +72,11 @@ export const WHEN_EN = {
   tile_map: 'Province comparison with equal tiles so small regions stay visible',
   map_facet: 'Same metric across 2–4 periods/groups by region, shared color scale',
   geo_bubble: 'Magnitude by place using bubble area; clusters lat/lng points when dense',
-  geo_scatter: 'One position per point (device, store) to see spread; samples above 20k',
+  geo_scatter: 'One position per point (station, store, facility) to see spread; samples above 20k',
   geo_heatmap: 'Clusters of many points; relative density only',
   geo_grid: 'Count/value per lat/lng grid cell with a scale; pre-binned raster data also works',
   geo_hexbin: 'Count/value per hexagon cell, less directional bias than a grid',
-  od_map: 'Flow from origin → destination (requests, dispatch, migration); arc width/color show magnitude',
+  od_map: 'Flow from origin → destination (travel, freight, migration); arc width/color show magnitude',
   geo_path: 'Movement path in time order; a single path uses color for time order',
 };
 

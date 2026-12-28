@@ -238,7 +238,7 @@ export const CHARTS = {
   venn: {
     label: '韦恩图', when: '2~3 个集合的大小和交集',
     measure: 'y', aggregate: true,
-    roles: { x: { types: N, required: true, desc: '集合名，交集用 & 连接，如 "点播&直播"' }, y: { types: Q, required: true, desc: '集合大小' } },
+    roles: { x: { types: N, required: true, desc: '集合名，交集用 & 连接，如 "文学&编程"' }, y: { types: Q, required: true, desc: '集合大小' } },
   },
   liquid: {
     label: '水波图', when: '单个比例指标（完成率、占用率）',
@@ -374,7 +374,7 @@ export const CHARTS = {
     roles: {
       region: { types: N, required: true, desc: '地名' },
       y: { types: Q, desc: '数值；不传时按行数' },
-      facet: { types: DIM, required: true, desc: '分面字段（时期、厂商），最多 4 个值' },
+      facet: { types: DIM, required: true, desc: '分面字段（时期、类别），最多 4 个值' },
     },
   },
   geo_bubble: {
@@ -389,7 +389,7 @@ export const CHARTS = {
     },
   },
   geo_scatter: {
-    label: '散点地图', when: '每个点一个位置（设备、门店），看分布范围；超过 2 万点抽样',
+    label: '散点地图', when: '每个点一个位置（站点、门店、设施），看分布范围；超过 2 万点抽样',
     geo: true,
     roles: {
       lon: { types: Q, desc: '经度' }, lat: { types: Q, desc: '纬度' },
@@ -413,7 +413,7 @@ export const CHARTS = {
     roles: { lon: { types: Q, required: true, desc: '经度' }, lat: { types: Q, required: true, desc: '纬度' }, y: { types: Q, desc: '数值；不传时按点数' } },
   },
   od_map: {
-    label: 'OD 流向图', when: '起点 → 终点的流量（请求、调度、迁移），弧线粗细和颜色表示大小',
+    label: 'OD 流向图', when: '起点 → 终点的流量（出行、货运、迁移），弧线粗细和颜色表示大小',
     geo: true, measure: 'y', aggregate: true,
     roles: {
       source: { types: N, desc: '起点地名' }, target: { types: N, desc: '终点地名' },
@@ -497,7 +497,7 @@ export const SPEC_OPTIONS = {
   engine: '地理图表的 HTML 渲染引擎：g2（默认）| l7（AntV L7，WebGL）。l7 支持 od_map / geo_path / choropleth / geo_grid / geo_hexbin / geo_heatmap / geo_bubble / geo_scatter；只影响 HTML，PNG 总是 G2 静态图',
   l7: 'engine 为 l7 时：{ pitch: 倾斜角 0~60, arcHeight: OD 弧顶高度比例 0~1（>0 为离地 3D 弧线，默认倾斜 45°）, extrude: 填色 / 网格按数值挤出成立体块, pulse: 点涟漪动画 }；animate 在 l7 下：OD 为光带流动（dash 带虚线，comet 带光晕），轨迹为按时间回放',
   theme: '主题：light（默认）| dark；PNG 和 HTML 都生效，也可用环境变量 CHART_THEME 设默认值',
-  filter: '过滤行，在聚合之前执行（先算 calc 再过滤，条件可以用派生字段）。写法：条件对象 { field: "date", gte: "2026-12-05" }（一个条件可写多个运算符，之间是且；运算符 eq ne gt gte lt lte in notIn contains between，between 值为 [下界, 上界]）、条件数组（且）、{ and: [...] } / { or: [...] } 嵌套，或表达式字符串 "requests >= 1000 && region == \'华东\'"',
+  filter: '过滤行，在聚合之前执行（先算 calc 再过滤，条件可以用派生字段）。写法：条件对象 { field: "date", gte: "2026-12-05" }（一个条件可写多个运算符，之间是且；运算符 eq ne gt gte lt lte in notIn contains between，between 值为 [下界, 上界]）、条件数组（且）、{ and: [...] } / { or: [...] } 嵌套，或表达式字符串 "score >= 80 && subject == \'数学\'"',
   calc: '派生字段：{ 新字段名: "表达式" }，如 { profit: "revenue - cost", margin: "profit / revenue * 100" }。支持 + - * / %、一元负号、比较 == != < <= > >=、&& || !、括号、字符串、字段名（名字带空格或符号时写 [字段 名]）、函数 abs round ceil floor sqrt pow log log10 exp min max if coalesce lower upper len。按定义顺序计算，后面的表达式可以用前面派生的字段；数值字段按数字参与运算，时间字段是毫秒时间戳',
 };
 
