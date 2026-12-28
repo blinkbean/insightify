@@ -35,7 +35,7 @@ jobs:
           mkdir -p _site
           cp -r gallery _site/gallery
           cp -r examples _site/examples
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
