@@ -75,7 +75,15 @@ node src/cli-full.js render --path /abs/path/data.csv \
 
 ### 4. Connect an Agent (Skill)
 
-Copy the matching directory into your host's skills directory (it must contain `SKILL.md`): `skills/insightify-basic` or `skills/insightify-full` (common locations: Claude Code `~/.claude/skills/`, project `.agents/skills/`).
+Install the Basic or Full skill with the bundled installer (defaults to `~/.agents/skills`), or pass `--target` for a host-specific directory:
+
+```bash
+npm run install:skill:basic                         # installs ~/.agents/skills/insightify-basic
+npm run install:skill:full                          # installs ~/.agents/skills/insightify-full
+node scripts/install-skill.mjs full --target ~/.claude/skills   # custom directory
+```
+
+Manual alternative: copy `skills/insightify-basic` or `skills/insightify-full` into your host's skills directory (e.g. Claude Code `~/.claude/skills/`, project `.agents/skills/`).
 
 ```bash
 export CHART_HOME=/absolute/path/insightify
@@ -119,6 +127,8 @@ lint              readability checks: scale gaps, too many categories, tiny slic
 
 ## Capability preview
 
+Online preview (GitHub Pages): <https://blinkbean.github.io/insightify/gallery/> — click any chart in the table below to jump straight to its interactive preview.
+
 ```bash
 npm run gallery
 open gallery/index.html
@@ -141,118 +151,118 @@ All example charts share the same size (480×360); the table below uses 3 column
 <table>
 <tr><th colspan="3" align="left">Trend</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/line.png" width="280" height="210" alt="line"><br><code>line</code> Line chart</td>
-<td align="center" width="33%"><img src="docs/images/area.png" width="280" height="210" alt="area"><br><code>area</code> Area chart</td>
-<td align="center" width="33%"><img src="docs/images/smallmultiples_line.png" width="280" height="210" alt="smallmultiples_line"><br><code>smallmultiples_line</code> Small multiples (line)</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><img src="docs/images/line.png" width="280" height="210" alt="line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><code>line</code> Line chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-area"><img src="docs/images/area.png" width="280" height="210" alt="area"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-area"><code>area</code> Area chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-smallmultiples_line"><img src="docs/images/smallmultiples_line.png" width="280" height="210" alt="smallmultiples_line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-smallmultiples_line"><code>smallmultiples_line</code> Small multiples (line)</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/sparkline.png" width="280" height="210" alt="sparkline"><br><code>sparkline</code> Sparkline</td>
-<td align="center" width="33%"><img src="docs/images/dual_axis.png" width="280" height="210" alt="dual_axis"><br><code>dual_axis</code> Dual-axis chart</td>
-<td align="center" width="33%"><img src="docs/images/candlestick.png" width="280" height="210" alt="candlestick"><br><code>candlestick</code> Candlestick chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sparkline"><img src="docs/images/sparkline.png" width="280" height="210" alt="sparkline"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sparkline"><code>sparkline</code> Sparkline</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-dual_axis"><img src="docs/images/dual_axis.png" width="280" height="210" alt="dual_axis"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-dual_axis"><code>dual_axis</code> Dual-axis chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-candlestick"><img src="docs/images/candlestick.png" width="280" height="210" alt="candlestick"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-candlestick"><code>candlestick</code> Candlestick chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/helix.png" width="280" height="210" alt="helix"><br><code>helix</code> Helix chart</td>
-<td align="center" width="33%"><img src="docs/images/step_line.png" width="280" height="210" alt="step_line"><br><code>step_line</code> Step line</td>
-<td align="center" width="33%"><img src="docs/images/confidence_band.png" width="280" height="210" alt="confidence_band"><br><code>confidence_band</code> Confidence band</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-helix"><img src="docs/images/helix.png" width="280" height="210" alt="helix"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-helix"><code>helix</code> Helix chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-step_line"><img src="docs/images/step_line.png" width="280" height="210" alt="step_line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-step_line"><code>step_line</code> Step line</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-confidence_band"><img src="docs/images/confidence_band.png" width="280" height="210" alt="confidence_band"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-confidence_band"><code>confidence_band</code> Confidence band</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/calendar_heatmap.png" width="280" height="210" alt="calendar_heatmap"><br><code>calendar_heatmap</code> Calendar heatmap</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-calendar_heatmap"><img src="docs/images/calendar_heatmap.png" width="280" height="210" alt="calendar_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-calendar_heatmap"><code>calendar_heatmap</code> Calendar heatmap</a></td>
 <td></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">Comparison & ranking</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/column.png" width="280" height="210" alt="column"><br><code>column</code> Column chart</td>
-<td align="center" width="33%"><img src="docs/images/bar.png" width="280" height="210" alt="bar"><br><code>bar</code> Bar chart</td>
-<td align="center" width="33%"><img src="docs/images/grouped_column.png" width="280" height="210" alt="grouped_column"><br><code>grouped_column</code> Grouped column</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><img src="docs/images/column.png" width="280" height="210" alt="column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><code>column</code> Column chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bar"><img src="docs/images/bar.png" width="280" height="210" alt="bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bar"><code>bar</code> Bar chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-grouped_column"><img src="docs/images/grouped_column.png" width="280" height="210" alt="grouped_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-grouped_column"><code>grouped_column</code> Grouped column</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/stacked_column.png" width="280" height="210" alt="stacked_column"><br><code>stacked_column</code> Stacked column</td>
-<td align="center" width="33%"><img src="docs/images/radar.png" width="280" height="210" alt="radar"><br><code>radar</code> Radar chart</td>
-<td align="center" width="33%"><img src="docs/images/radial_bar.png" width="280" height="210" alt="radial_bar"><br><code>radial_bar</code> Radial bar chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-stacked_column"><img src="docs/images/stacked_column.png" width="280" height="210" alt="stacked_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-stacked_column"><code>stacked_column</code> Stacked column</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-radar"><img src="docs/images/radar.png" width="280" height="210" alt="radar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-radar"><code>radar</code> Radar chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-radial_bar"><img src="docs/images/radial_bar.png" width="280" height="210" alt="radial_bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-radial_bar"><code>radial_bar</code> Radial bar chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/dumbbell.png" width="280" height="210" alt="dumbbell"><br><code>dumbbell</code> Dumbbell chart</td>
-<td align="center" width="33%"><img src="docs/images/lollipop.png" width="280" height="210" alt="lollipop"><br><code>lollipop</code> Lollipop chart</td>
-<td align="center" width="33%"><img src="docs/images/slope.png" width="280" height="210" alt="slope"><br><code>slope</code> Slope chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-dumbbell"><img src="docs/images/dumbbell.png" width="280" height="210" alt="dumbbell"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-dumbbell"><code>dumbbell</code> Dumbbell chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-lollipop"><img src="docs/images/lollipop.png" width="280" height="210" alt="lollipop"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-lollipop"><code>lollipop</code> Lollipop chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-slope"><img src="docs/images/slope.png" width="280" height="210" alt="slope"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-slope"><code>slope</code> Slope chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/bump.png" width="280" height="210" alt="bump"><br><code>bump</code> Bump chart</td>
-<td align="center" width="33%"><img src="docs/images/bullet.png" width="280" height="210" alt="bullet"><br><code>bullet</code> Bullet chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bump"><img src="docs/images/bump.png" width="280" height="210" alt="bump"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bump"><code>bump</code> Bump chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bullet"><img src="docs/images/bullet.png" width="280" height="210" alt="bullet"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bullet"><code>bullet</code> Bullet chart</a></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">Composition</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/pie.png" width="280" height="210" alt="pie"><br><code>pie</code> Pie chart</td>
-<td align="center" width="33%"><img src="docs/images/donut.png" width="280" height="210" alt="donut"><br><code>donut</code> Donut chart</td>
-<td align="center" width="33%"><img src="docs/images/rose.png" width="280" height="210" alt="rose"><br><code>rose</code> Rose chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><img src="docs/images/pie.png" width="280" height="210" alt="pie"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><code>pie</code> Pie chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-donut"><img src="docs/images/donut.png" width="280" height="210" alt="donut"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-donut"><code>donut</code> Donut chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-rose"><img src="docs/images/rose.png" width="280" height="210" alt="rose"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-rose"><code>rose</code> Rose chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/treemap.png" width="280" height="210" alt="treemap"><br><code>treemap</code> Treemap</td>
-<td align="center" width="33%"><img src="docs/images/waterfall.png" width="280" height="210" alt="waterfall"><br><code>waterfall</code> Waterfall chart</td>
-<td align="center" width="33%"><img src="docs/images/sunburst.png" width="280" height="210" alt="sunburst"><br><code>sunburst</code> Sunburst chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-treemap"><img src="docs/images/treemap.png" width="280" height="210" alt="treemap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-treemap"><code>treemap</code> Treemap</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-waterfall"><img src="docs/images/waterfall.png" width="280" height="210" alt="waterfall"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-waterfall"><code>waterfall</code> Waterfall chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sunburst"><img src="docs/images/sunburst.png" width="280" height="210" alt="sunburst"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sunburst"><code>sunburst</code> Sunburst chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/venn.png" width="280" height="210" alt="venn"><br><code>venn</code> Venn diagram</td>
-<td align="center" width="33%"><img src="docs/images/wordcloud.png" width="280" height="210" alt="wordcloud"><br><code>wordcloud</code> Word cloud</td>
-<td align="center" width="33%"><img src="docs/images/percent_stacked_column.png" width="280" height="210" alt="percent_stacked_column"><br><code>percent_stacked_column</code> 100% stacked column</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-venn"><img src="docs/images/venn.png" width="280" height="210" alt="venn"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-venn"><code>venn</code> Venn diagram</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-wordcloud"><img src="docs/images/wordcloud.png" width="280" height="210" alt="wordcloud"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-wordcloud"><code>wordcloud</code> Word cloud</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_stacked_column"><img src="docs/images/percent_stacked_column.png" width="280" height="210" alt="percent_stacked_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_stacked_column"><code>percent_stacked_column</code> 100% stacked column</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/percent_area.png" width="280" height="210" alt="percent_area"><br><code>percent_area</code> 100% stacked area</td>
-<td align="center" width="33%"><img src="docs/images/pareto.png" width="280" height="210" alt="pareto"><br><code>pareto</code> Pareto chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_area"><img src="docs/images/percent_area.png" width="280" height="210" alt="percent_area"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_area"><code>percent_area</code> 100% stacked area</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pareto"><img src="docs/images/pareto.png" width="280" height="210" alt="pareto"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-pareto"><code>pareto</code> Pareto chart</a></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">Distribution</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/histogram.png" width="280" height="210" alt="histogram"><br><code>histogram</code> Histogram</td>
-<td align="center" width="33%"><img src="docs/images/boxplot.png" width="280" height="210" alt="boxplot"><br><code>boxplot</code> Box plot</td>
-<td align="center" width="33%"><img src="docs/images/violin.png" width="280" height="210" alt="violin"><br><code>violin</code> Violin plot</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-histogram"><img src="docs/images/histogram.png" width="280" height="210" alt="histogram"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-histogram"><code>histogram</code> Histogram</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-boxplot"><img src="docs/images/boxplot.png" width="280" height="210" alt="boxplot"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-boxplot"><code>boxplot</code> Box plot</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-violin"><img src="docs/images/violin.png" width="280" height="210" alt="violin"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-violin"><code>violin</code> Violin plot</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/beeswarm.png" width="280" height="210" alt="beeswarm"><br><code>beeswarm</code> Beeswarm plot</td>
-<td align="center" width="33%"><img src="docs/images/error_bar.png" width="280" height="210" alt="error_bar"><br><code>error_bar</code> Error bar chart</td>
-<td align="center" width="33%"><img src="docs/images/density_heatmap.png" width="280" height="210" alt="density_heatmap"><br><code>density_heatmap</code> Density heatmap</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-beeswarm"><img src="docs/images/beeswarm.png" width="280" height="210" alt="beeswarm"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-beeswarm"><code>beeswarm</code> Beeswarm plot</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-error_bar"><img src="docs/images/error_bar.png" width="280" height="210" alt="error_bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-error_bar"><code>error_bar</code> Error bar chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-density_heatmap"><img src="docs/images/density_heatmap.png" width="280" height="210" alt="density_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-density_heatmap"><code>density_heatmap</code> Density heatmap</a></td>
 </tr>
 <tr><th colspan="3" align="left">Relations & flow</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/scatter.png" width="280" height="210" alt="scatter"><br><code>scatter</code> Scatter plot</td>
-<td align="center" width="33%"><img src="docs/images/heatmap.png" width="280" height="210" alt="heatmap"><br><code>heatmap</code> Heatmap</td>
-<td align="center" width="33%"><img src="docs/images/sankey.png" width="280" height="210" alt="sankey"><br><code>sankey</code> Sankey diagram</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-scatter"><img src="docs/images/scatter.png" width="280" height="210" alt="scatter"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-scatter"><code>scatter</code> Scatter plot</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-heatmap"><img src="docs/images/heatmap.png" width="280" height="210" alt="heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-heatmap"><code>heatmap</code> Heatmap</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sankey"><img src="docs/images/sankey.png" width="280" height="210" alt="sankey"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sankey"><code>sankey</code> Sankey diagram</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/parallel.png" width="280" height="210" alt="parallel"><br><code>parallel</code> Parallel coordinates</td>
-<td align="center" width="33%"><img src="docs/images/bubble.png" width="280" height="210" alt="bubble"><br><code>bubble</code> Bubble chart</td>
-<td align="center" width="33%"><img src="docs/images/vector.png" width="280" height="210" alt="vector"><br><code>vector</code> Vector field</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-parallel"><img src="docs/images/parallel.png" width="280" height="210" alt="parallel"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-parallel"><code>parallel</code> Parallel coordinates</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bubble"><img src="docs/images/bubble.png" width="280" height="210" alt="bubble"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bubble"><code>bubble</code> Bubble chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-vector"><img src="docs/images/vector.png" width="280" height="210" alt="vector"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-vector"><code>vector</code> Vector field</a></td>
 </tr>
 <tr><th colspan="3" align="left">Conversion & KPI</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/funnel.png" width="280" height="210" alt="funnel"><br><code>funnel</code> Funnel chart</td>
-<td align="center" width="33%"><img src="docs/images/gauge.png" width="280" height="210" alt="gauge"><br><code>gauge</code> Gauge</td>
-<td align="center" width="33%"><img src="docs/images/liquid.png" width="280" height="210" alt="liquid"><br><code>liquid</code> Liquid chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-funnel"><img src="docs/images/funnel.png" width="280" height="210" alt="funnel"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-funnel"><code>funnel</code> Funnel chart</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-gauge"><img src="docs/images/gauge.png" width="280" height="210" alt="gauge"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-gauge"><code>gauge</code> Gauge</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-liquid"><img src="docs/images/liquid.png" width="280" height="210" alt="liquid"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-liquid"><code>liquid</code> Liquid chart</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/gantt.png" width="280" height="210" alt="gantt"><br><code>gantt</code> Gantt chart</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-gantt"><img src="docs/images/gantt.png" width="280" height="210" alt="gantt"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-gantt"><code>gantt</code> Gantt chart</a></td>
 <td></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">Geography</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/choropleth.png" width="280" height="210" alt="choropleth"><br><code>choropleth</code> Choropleth map</td>
-<td align="center" width="33%"><img src="docs/images/tile_map.png" width="280" height="210" alt="tile_map"><br><code>tile_map</code> Tile grid map</td>
-<td align="center" width="33%"><img src="docs/images/map_facet.png" width="280" height="210" alt="map_facet"><br><code>map_facet</code> Small-multiple map</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-choropleth"><img src="docs/images/choropleth.png" width="280" height="210" alt="choropleth"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-choropleth"><code>choropleth</code> Choropleth map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-tile_map"><img src="docs/images/tile_map.png" width="280" height="210" alt="tile_map"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-tile_map"><code>tile_map</code> Tile grid map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-map_facet"><img src="docs/images/map_facet.png" width="280" height="210" alt="map_facet"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-map_facet"><code>map_facet</code> Small-multiple map</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_bubble.png" width="280" height="210" alt="geo_bubble"><br><code>geo_bubble</code> Bubble map</td>
-<td align="center" width="33%"><img src="docs/images/geo_scatter.png" width="280" height="210" alt="geo_scatter"><br><code>geo_scatter</code> Scatter map</td>
-<td align="center" width="33%"><img src="docs/images/geo_heatmap.png" width="280" height="210" alt="geo_heatmap"><br><code>geo_heatmap</code> Heat map</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_bubble"><img src="docs/images/geo_bubble.png" width="280" height="210" alt="geo_bubble"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_bubble"><code>geo_bubble</code> Bubble map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_scatter"><img src="docs/images/geo_scatter.png" width="280" height="210" alt="geo_scatter"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_scatter"><code>geo_scatter</code> Scatter map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_heatmap"><img src="docs/images/geo_heatmap.png" width="280" height="210" alt="geo_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_heatmap"><code>geo_heatmap</code> Heat map</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_grid.png" width="280" height="210" alt="geo_grid"><br><code>geo_grid</code> Grid heat map</td>
-<td align="center" width="33%"><img src="docs/images/geo_hexbin.png" width="280" height="210" alt="geo_hexbin"><br><code>geo_hexbin</code> Hexbin heat map</td>
-<td align="center" width="33%"><img src="docs/images/od_map.png" width="280" height="210" alt="od_map"><br><code>od_map</code> OD flow map</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_grid"><img src="docs/images/geo_grid.png" width="280" height="210" alt="geo_grid"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_grid"><code>geo_grid</code> Grid heat map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_hexbin"><img src="docs/images/geo_hexbin.png" width="280" height="210" alt="geo_hexbin"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_hexbin"><code>geo_hexbin</code> Hexbin heat map</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><img src="docs/images/od_map.png" width="280" height="210" alt="od_map"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><code>od_map</code> OD flow map</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_path.png" width="280" height="210" alt="geo_path"><br><code>geo_path</code> Trajectory map</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_path"><img src="docs/images/geo_path.png" width="280" height="210" alt="geo_path"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_path"><code>geo_path</code> Trajectory map</a></td>
 <td></td>
 <td></td>
 </tr>

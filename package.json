@@ -78,6 +78,8 @@
     "start:http": "node src/http.js",
     "chart:basic": "node src/cli-basic.js",
     "chart:full": "node src/cli-full.js",
+    "install:skill:basic": "node scripts/install-skill.mjs basic",
+    "install:skill:full": "node scripts/install-skill.mjs full",
     "test": "node --test test/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage test/*.test.js",
     "lint": "eslint .",

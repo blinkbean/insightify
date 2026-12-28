@@ -26,6 +26,7 @@ const CHART_W = 360;
 const CHART_H = 300;
 const WIDE_W = 560;
 const galleryDir = join(ROOT, 'gallery');
+const PREVIEW_URL = 'https://blinkbean.github.io/insightify/gallery/';
 
 function build(name, spec, width, height) {
   const { rows, profile } = dataset({ path: FILES[name] });
@@ -192,7 +193,7 @@ const catalogSection = GROUPS.map(([group, items]) => {
     const it = build(name, spec, CHART_W, CHART_H);
     pngJobs.push({ chart: spec.chart, p: it.p });
     const d = CHARTS[spec.chart];
-    return `<div class="card">
+    return `<div class="card" id="chart-${spec.chart}">
       <h3>${d.label} <code>${spec.chart}</code></h3>
       <div class="muted when" title="${esc(d.when)}">${esc(d.when)}</div>
       ${slot(it.g2)}
@@ -560,7 +561,7 @@ const tableRowsFor = (lang) => GROUPS.map(([g, items]) => {
   for (let i = 0; i < items.length; i += 3) {
     const part = items.slice(i, i + 3).map(([, s]) => {
       const label = lang === 'en' ? (LABEL_EN[s.chart] ?? CHARTS[s.chart].label) : CHARTS[s.chart].label;
-      return `<td align="center" width="33%"><img src="docs/images/${s.chart}.png" width="280" height="210" alt="${s.chart}"><br><code>${s.chart}</code> ${label}</td>`;
+      return `<td align="center" width="33%"><a href="${PREVIEW_URL}#chart-${s.chart}"><img src="docs/images/${s.chart}.png" width="280" height="210" alt="${s.chart}"></a><br><a href="${PREVIEW_URL}#chart-${s.chart}"><code>${s.chart}</code> ${label}</a></td>`;
     });
     while (part.length < 3) part.push('<td></td>');
     rs.push(`<tr>\n${part.join('\n')}\n</tr>`);

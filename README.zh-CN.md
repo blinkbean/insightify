@@ -75,7 +75,15 @@ node src/cli-full.js render --path /绝对路径/data.csv \
 
 ### 4. 接入 Agent（Skill）
 
-将对应目录复制到宿主 skills 目录（目录内需含 `SKILL.md`）：`skills/insightify-basic` 或 `skills/insightify-full`（常见位置：Claude Code `~/.claude/skills/`、项目 `.agents/skills/`）。
+使用内置安装脚本安装基础版或完全版 Skill（默认安装到 `~/.agents/skills`），也可用 `--target` 指定宿主目录：
+
+```bash
+npm run install:skill:basic                         # 安装 ~/.agents/skills/insightify-basic
+npm run install:skill:full                          # 安装 ~/.agents/skills/insightify-full
+node scripts/install-skill.mjs full --target ~/.claude/skills   # 自定义目录
+```
+
+也可以手动复制 `skills/insightify-basic` 或 `skills/insightify-full` 到宿主 skills 目录（如 Claude Code `~/.claude/skills/`、项目 `.agents/skills/`）。
 
 ```bash
 export CHART_HOME=/绝对路径/insightify
@@ -119,6 +127,8 @@ lint              可读性检查：量级差、类别过多、切片过小 → 
 
 ## 能力预览
 
+在线预览（GitHub Pages）：<https://blinkbean.github.io/insightify/gallery/> — 点击下方图表表格中的任意图表可直接跳转到对应交互预览。
+
 ```bash
 npm run gallery
 open gallery/index.html
@@ -141,118 +151,118 @@ open gallery/index.html
 <table>
 <tr><th colspan="3" align="left">趋势</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/line.png" width="280" height="210" alt="line"><br><code>line</code> 折线图</td>
-<td align="center" width="33%"><img src="docs/images/area.png" width="280" height="210" alt="area"><br><code>area</code> 面积图</td>
-<td align="center" width="33%"><img src="docs/images/smallmultiples_line.png" width="280" height="210" alt="smallmultiples_line"><br><code>smallmultiples_line</code> 分面折线图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><img src="docs/images/line.png" width="280" height="210" alt="line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><code>line</code> 折线图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-area"><img src="docs/images/area.png" width="280" height="210" alt="area"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-area"><code>area</code> 面积图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-smallmultiples_line"><img src="docs/images/smallmultiples_line.png" width="280" height="210" alt="smallmultiples_line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-smallmultiples_line"><code>smallmultiples_line</code> 分面折线图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/sparkline.png" width="280" height="210" alt="sparkline"><br><code>sparkline</code> 迷你图</td>
-<td align="center" width="33%"><img src="docs/images/dual_axis.png" width="280" height="210" alt="dual_axis"><br><code>dual_axis</code> 双轴图</td>
-<td align="center" width="33%"><img src="docs/images/candlestick.png" width="280" height="210" alt="candlestick"><br><code>candlestick</code> K 线图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sparkline"><img src="docs/images/sparkline.png" width="280" height="210" alt="sparkline"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sparkline"><code>sparkline</code> 迷你图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-dual_axis"><img src="docs/images/dual_axis.png" width="280" height="210" alt="dual_axis"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-dual_axis"><code>dual_axis</code> 双轴图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-candlestick"><img src="docs/images/candlestick.png" width="280" height="210" alt="candlestick"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-candlestick"><code>candlestick</code> K 线图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/helix.png" width="280" height="210" alt="helix"><br><code>helix</code> 螺旋图</td>
-<td align="center" width="33%"><img src="docs/images/step_line.png" width="280" height="210" alt="step_line"><br><code>step_line</code> 阶梯线图</td>
-<td align="center" width="33%"><img src="docs/images/confidence_band.png" width="280" height="210" alt="confidence_band"><br><code>confidence_band</code> 置信带折线图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-helix"><img src="docs/images/helix.png" width="280" height="210" alt="helix"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-helix"><code>helix</code> 螺旋图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-step_line"><img src="docs/images/step_line.png" width="280" height="210" alt="step_line"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-step_line"><code>step_line</code> 阶梯线图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-confidence_band"><img src="docs/images/confidence_band.png" width="280" height="210" alt="confidence_band"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-confidence_band"><code>confidence_band</code> 置信带折线图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/calendar_heatmap.png" width="280" height="210" alt="calendar_heatmap"><br><code>calendar_heatmap</code> 日历热力图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-calendar_heatmap"><img src="docs/images/calendar_heatmap.png" width="280" height="210" alt="calendar_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-calendar_heatmap"><code>calendar_heatmap</code> 日历热力图</a></td>
 <td></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">对比与排名</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/column.png" width="280" height="210" alt="column"><br><code>column</code> 柱状图</td>
-<td align="center" width="33%"><img src="docs/images/bar.png" width="280" height="210" alt="bar"><br><code>bar</code> 条形图</td>
-<td align="center" width="33%"><img src="docs/images/grouped_column.png" width="280" height="210" alt="grouped_column"><br><code>grouped_column</code> 分组柱状图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><img src="docs/images/column.png" width="280" height="210" alt="column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><code>column</code> 柱状图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bar"><img src="docs/images/bar.png" width="280" height="210" alt="bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bar"><code>bar</code> 条形图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-grouped_column"><img src="docs/images/grouped_column.png" width="280" height="210" alt="grouped_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-grouped_column"><code>grouped_column</code> 分组柱状图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/stacked_column.png" width="280" height="210" alt="stacked_column"><br><code>stacked_column</code> 堆叠柱状图</td>
-<td align="center" width="33%"><img src="docs/images/radar.png" width="280" height="210" alt="radar"><br><code>radar</code> 雷达图</td>
-<td align="center" width="33%"><img src="docs/images/radial_bar.png" width="280" height="210" alt="radial_bar"><br><code>radial_bar</code> 径向条形图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-stacked_column"><img src="docs/images/stacked_column.png" width="280" height="210" alt="stacked_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-stacked_column"><code>stacked_column</code> 堆叠柱状图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-radar"><img src="docs/images/radar.png" width="280" height="210" alt="radar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-radar"><code>radar</code> 雷达图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-radial_bar"><img src="docs/images/radial_bar.png" width="280" height="210" alt="radial_bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-radial_bar"><code>radial_bar</code> 径向条形图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/dumbbell.png" width="280" height="210" alt="dumbbell"><br><code>dumbbell</code> 哑铃图</td>
-<td align="center" width="33%"><img src="docs/images/lollipop.png" width="280" height="210" alt="lollipop"><br><code>lollipop</code> 棒棒糖图</td>
-<td align="center" width="33%"><img src="docs/images/slope.png" width="280" height="210" alt="slope"><br><code>slope</code> 坡度图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-dumbbell"><img src="docs/images/dumbbell.png" width="280" height="210" alt="dumbbell"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-dumbbell"><code>dumbbell</code> 哑铃图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-lollipop"><img src="docs/images/lollipop.png" width="280" height="210" alt="lollipop"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-lollipop"><code>lollipop</code> 棒棒糖图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-slope"><img src="docs/images/slope.png" width="280" height="210" alt="slope"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-slope"><code>slope</code> 坡度图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/bump.png" width="280" height="210" alt="bump"><br><code>bump</code> 排名变化图</td>
-<td align="center" width="33%"><img src="docs/images/bullet.png" width="280" height="210" alt="bullet"><br><code>bullet</code> 子弹图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bump"><img src="docs/images/bump.png" width="280" height="210" alt="bump"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bump"><code>bump</code> 排名变化图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bullet"><img src="docs/images/bullet.png" width="280" height="210" alt="bullet"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bullet"><code>bullet</code> 子弹图</a></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">构成</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/pie.png" width="280" height="210" alt="pie"><br><code>pie</code> 饼图</td>
-<td align="center" width="33%"><img src="docs/images/donut.png" width="280" height="210" alt="donut"><br><code>donut</code> 环图</td>
-<td align="center" width="33%"><img src="docs/images/rose.png" width="280" height="210" alt="rose"><br><code>rose</code> 玫瑰图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><img src="docs/images/pie.png" width="280" height="210" alt="pie"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><code>pie</code> 饼图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-donut"><img src="docs/images/donut.png" width="280" height="210" alt="donut"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-donut"><code>donut</code> 环图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-rose"><img src="docs/images/rose.png" width="280" height="210" alt="rose"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-rose"><code>rose</code> 玫瑰图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/treemap.png" width="280" height="210" alt="treemap"><br><code>treemap</code> 矩形树图</td>
-<td align="center" width="33%"><img src="docs/images/waterfall.png" width="280" height="210" alt="waterfall"><br><code>waterfall</code> 瀑布图</td>
-<td align="center" width="33%"><img src="docs/images/sunburst.png" width="280" height="210" alt="sunburst"><br><code>sunburst</code> 旭日图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-treemap"><img src="docs/images/treemap.png" width="280" height="210" alt="treemap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-treemap"><code>treemap</code> 矩形树图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-waterfall"><img src="docs/images/waterfall.png" width="280" height="210" alt="waterfall"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-waterfall"><code>waterfall</code> 瀑布图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sunburst"><img src="docs/images/sunburst.png" width="280" height="210" alt="sunburst"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sunburst"><code>sunburst</code> 旭日图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/venn.png" width="280" height="210" alt="venn"><br><code>venn</code> 韦恩图</td>
-<td align="center" width="33%"><img src="docs/images/wordcloud.png" width="280" height="210" alt="wordcloud"><br><code>wordcloud</code> 词云</td>
-<td align="center" width="33%"><img src="docs/images/percent_stacked_column.png" width="280" height="210" alt="percent_stacked_column"><br><code>percent_stacked_column</code> 百分比堆叠柱状图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-venn"><img src="docs/images/venn.png" width="280" height="210" alt="venn"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-venn"><code>venn</code> 韦恩图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-wordcloud"><img src="docs/images/wordcloud.png" width="280" height="210" alt="wordcloud"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-wordcloud"><code>wordcloud</code> 词云</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_stacked_column"><img src="docs/images/percent_stacked_column.png" width="280" height="210" alt="percent_stacked_column"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_stacked_column"><code>percent_stacked_column</code> 百分比堆叠柱状图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/percent_area.png" width="280" height="210" alt="percent_area"><br><code>percent_area</code> 百分比面积图</td>
-<td align="center" width="33%"><img src="docs/images/pareto.png" width="280" height="210" alt="pareto"><br><code>pareto</code> 帕累托图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_area"><img src="docs/images/percent_area.png" width="280" height="210" alt="percent_area"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-percent_area"><code>percent_area</code> 百分比面积图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pareto"><img src="docs/images/pareto.png" width="280" height="210" alt="pareto"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-pareto"><code>pareto</code> 帕累托图</a></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">分布</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/histogram.png" width="280" height="210" alt="histogram"><br><code>histogram</code> 直方图</td>
-<td align="center" width="33%"><img src="docs/images/boxplot.png" width="280" height="210" alt="boxplot"><br><code>boxplot</code> 箱线图</td>
-<td align="center" width="33%"><img src="docs/images/violin.png" width="280" height="210" alt="violin"><br><code>violin</code> 小提琴图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-histogram"><img src="docs/images/histogram.png" width="280" height="210" alt="histogram"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-histogram"><code>histogram</code> 直方图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-boxplot"><img src="docs/images/boxplot.png" width="280" height="210" alt="boxplot"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-boxplot"><code>boxplot</code> 箱线图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-violin"><img src="docs/images/violin.png" width="280" height="210" alt="violin"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-violin"><code>violin</code> 小提琴图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/beeswarm.png" width="280" height="210" alt="beeswarm"><br><code>beeswarm</code> 蜂群图</td>
-<td align="center" width="33%"><img src="docs/images/error_bar.png" width="280" height="210" alt="error_bar"><br><code>error_bar</code> 误差线图</td>
-<td align="center" width="33%"><img src="docs/images/density_heatmap.png" width="280" height="210" alt="density_heatmap"><br><code>density_heatmap</code> 密度热力图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-beeswarm"><img src="docs/images/beeswarm.png" width="280" height="210" alt="beeswarm"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-beeswarm"><code>beeswarm</code> 蜂群图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-error_bar"><img src="docs/images/error_bar.png" width="280" height="210" alt="error_bar"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-error_bar"><code>error_bar</code> 误差线图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-density_heatmap"><img src="docs/images/density_heatmap.png" width="280" height="210" alt="density_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-density_heatmap"><code>density_heatmap</code> 密度热力图</a></td>
 </tr>
 <tr><th colspan="3" align="left">关系与流向</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/scatter.png" width="280" height="210" alt="scatter"><br><code>scatter</code> 散点图</td>
-<td align="center" width="33%"><img src="docs/images/heatmap.png" width="280" height="210" alt="heatmap"><br><code>heatmap</code> 热力图</td>
-<td align="center" width="33%"><img src="docs/images/sankey.png" width="280" height="210" alt="sankey"><br><code>sankey</code> 桑基图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-scatter"><img src="docs/images/scatter.png" width="280" height="210" alt="scatter"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-scatter"><code>scatter</code> 散点图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-heatmap"><img src="docs/images/heatmap.png" width="280" height="210" alt="heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-heatmap"><code>heatmap</code> 热力图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-sankey"><img src="docs/images/sankey.png" width="280" height="210" alt="sankey"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-sankey"><code>sankey</code> 桑基图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/parallel.png" width="280" height="210" alt="parallel"><br><code>parallel</code> 平行坐标</td>
-<td align="center" width="33%"><img src="docs/images/bubble.png" width="280" height="210" alt="bubble"><br><code>bubble</code> 气泡图</td>
-<td align="center" width="33%"><img src="docs/images/vector.png" width="280" height="210" alt="vector"><br><code>vector</code> 向量场</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-parallel"><img src="docs/images/parallel.png" width="280" height="210" alt="parallel"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-parallel"><code>parallel</code> 平行坐标</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-bubble"><img src="docs/images/bubble.png" width="280" height="210" alt="bubble"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-bubble"><code>bubble</code> 气泡图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-vector"><img src="docs/images/vector.png" width="280" height="210" alt="vector"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-vector"><code>vector</code> 向量场</a></td>
 </tr>
 <tr><th colspan="3" align="left">转化与指标</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/funnel.png" width="280" height="210" alt="funnel"><br><code>funnel</code> 漏斗图</td>
-<td align="center" width="33%"><img src="docs/images/gauge.png" width="280" height="210" alt="gauge"><br><code>gauge</code> 仪表盘</td>
-<td align="center" width="33%"><img src="docs/images/liquid.png" width="280" height="210" alt="liquid"><br><code>liquid</code> 水波图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-funnel"><img src="docs/images/funnel.png" width="280" height="210" alt="funnel"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-funnel"><code>funnel</code> 漏斗图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-gauge"><img src="docs/images/gauge.png" width="280" height="210" alt="gauge"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-gauge"><code>gauge</code> 仪表盘</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-liquid"><img src="docs/images/liquid.png" width="280" height="210" alt="liquid"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-liquid"><code>liquid</code> 水波图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/gantt.png" width="280" height="210" alt="gantt"><br><code>gantt</code> 甘特图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-gantt"><img src="docs/images/gantt.png" width="280" height="210" alt="gantt"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-gantt"><code>gantt</code> 甘特图</a></td>
 <td></td>
 <td></td>
 </tr>
 <tr><th colspan="3" align="left">地理</th></tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/choropleth.png" width="280" height="210" alt="choropleth"><br><code>choropleth</code> 分级填色地图</td>
-<td align="center" width="33%"><img src="docs/images/tile_map.png" width="280" height="210" alt="tile_map"><br><code>tile_map</code> 方格地图</td>
-<td align="center" width="33%"><img src="docs/images/map_facet.png" width="280" height="210" alt="map_facet"><br><code>map_facet</code> 分面地图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-choropleth"><img src="docs/images/choropleth.png" width="280" height="210" alt="choropleth"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-choropleth"><code>choropleth</code> 分级填色地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-tile_map"><img src="docs/images/tile_map.png" width="280" height="210" alt="tile_map"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-tile_map"><code>tile_map</code> 方格地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-map_facet"><img src="docs/images/map_facet.png" width="280" height="210" alt="map_facet"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-map_facet"><code>map_facet</code> 分面地图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_bubble.png" width="280" height="210" alt="geo_bubble"><br><code>geo_bubble</code> 气泡地图</td>
-<td align="center" width="33%"><img src="docs/images/geo_scatter.png" width="280" height="210" alt="geo_scatter"><br><code>geo_scatter</code> 散点地图</td>
-<td align="center" width="33%"><img src="docs/images/geo_heatmap.png" width="280" height="210" alt="geo_heatmap"><br><code>geo_heatmap</code> 热力地图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_bubble"><img src="docs/images/geo_bubble.png" width="280" height="210" alt="geo_bubble"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_bubble"><code>geo_bubble</code> 气泡地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_scatter"><img src="docs/images/geo_scatter.png" width="280" height="210" alt="geo_scatter"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_scatter"><code>geo_scatter</code> 散点地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_heatmap"><img src="docs/images/geo_heatmap.png" width="280" height="210" alt="geo_heatmap"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_heatmap"><code>geo_heatmap</code> 热力地图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_grid.png" width="280" height="210" alt="geo_grid"><br><code>geo_grid</code> 网格热力地图</td>
-<td align="center" width="33%"><img src="docs/images/geo_hexbin.png" width="280" height="210" alt="geo_hexbin"><br><code>geo_hexbin</code> 蜂窝热力地图</td>
-<td align="center" width="33%"><img src="docs/images/od_map.png" width="280" height="210" alt="od_map"><br><code>od_map</code> OD 流向图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_grid"><img src="docs/images/geo_grid.png" width="280" height="210" alt="geo_grid"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_grid"><code>geo_grid</code> 网格热力地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_hexbin"><img src="docs/images/geo_hexbin.png" width="280" height="210" alt="geo_hexbin"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_hexbin"><code>geo_hexbin</code> 蜂窝热力地图</a></td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><img src="docs/images/od_map.png" width="280" height="210" alt="od_map"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><code>od_map</code> OD 流向图</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="docs/images/geo_path.png" width="280" height="210" alt="geo_path"><br><code>geo_path</code> 轨迹地图</td>
+<td align="center" width="33%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_path"><img src="docs/images/geo_path.png" width="280" height="210" alt="geo_path"></a><br><a href="https://blinkbean.github.io/insightify/gallery/#chart-geo_path"><code>geo_path</code> 轨迹地图</a></td>
 <td></td>
 <td></td>
 </tr>
