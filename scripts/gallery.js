@@ -9,6 +9,7 @@ import { toG2 } from '../src/g2spec.js';
 import { lint } from '../src/lint.js';
 import { recommend, INTENTS } from '../src/recommend.js';
 import { CHARTS } from '../src/catalog.js';
+import { LABEL_EN, WHEN_EN } from '../src/catalog-en.js';
 import { g2Bundle, renderPng, splitAnim, basemapsFor } from '../src/render.js';
 import { copyFileSync } from 'node:fs';
 import { toL7, L7_SRC } from '../src/l7spec.js';
@@ -505,29 +506,96 @@ mkdirSync(imgDir, { recursive: true });
 for (const { chart, p } of pngJobs) {
   await renderPng(toG2(p, { width: 480, height: 360 }), join(imgDir, `${chart}.png`));
 }
-// README 的"支持的图表"表格和"适用场景"表格按 GROUPS 生成，写在两组标记之间，保证和代码一致
-const readmePath = join(ROOT, 'README.zh-CN.md');
-const readme = readFileSync(readmePath, 'utf8');
-const cell = ([, s]) => `<td align="center" width="33%"><img src="docs/images/${s.chart}.png" width="280" height="210" alt="${s.chart}"><br><code>${s.chart}</code> ${CHARTS[s.chart].label}</td>`;
-const tableRows = GROUPS.map(([g, items]) => {
-  const rs = [`<tr><th colspan="3" align="left">${g}</th></tr>`];
+// README 的"支持的图表"与"适用场景"表格按 GROUPS 生成，中英文两份 README 同步更新
+const EN_GROUP = { '趋势': 'Trend', '对比与排名': 'Comparison & ranking', '构成': 'Composition', '分布': 'Distribution', '关系与流向': 'Relations & flow', '转化与指标': 'Conversion & KPI', '地理': 'Geography' };
+const EN_DESC = {
+  hourly_bandwidth: '24 hours of bandwidth in three regions; evening peak at 21:00',
+  monthly_traffic: '12 months of traffic across four business lines',
+  products_daily: '30 days of DAU for five products spanning three orders of magnitude',
+  quarterly_revenue: 'Quarterly revenue for three regions (10k CNY)',
+  city_users: 'Users in 15 cities, intentionally unsorted in the file',
+  weekday_device: 'Sessions by device for seven weekdays (10k sessions); TV rises on weekends',
+  os_share: 'Users by operating system (10k users)',
+  traffic_source: 'Eight traffic sources; donut keeps the top 5',
+  province_orders: 'Orders across 12 provinces',
+  category_sales: 'Sales for 4 categories and 20 subcategories (10k CNY)',
+  profit_bridge: 'Profit change items from last month to this month (10k CNY)',
+  latency: '400 requests per region across 5 regions; right-skewed latency (ms)',
+  price_sales: 'Price and sales for 300 SKUs; sku looks like an identifier and is profiled as id',
+  activity: 'Active users for 7 weekdays × 24 hours',
+  vendor_scores: 'Scores (0–100) of three vendors across six dimensions',
+  funnel: 'Six stages from impression to payment',
+  traffic_flow: 'Three-level flow source → landing page → outcome (inflow equals outflow at each node)',
+  completion: 'Quarterly goal completion as one percentage string per row',
+  monthly_revenue: '12 months of revenue (10k CNY) and month-over-month growth',
+  stock_daily: '40 trading days of open, close, high, and low prices',
+  hourly_requests: 'Hourly requests for 7 days (10k requests); evening peaks, higher on weekends',
+  region_latency: 'Average latency before/after scheduling optimization across 8 regions (ms)',
+  region_targets: 'Actual, target, and full-scale revenue across 6 regions (10k CNY)',
+  box_upload: 'Upload bandwidth of 80 boxes per vendor (Mbps); one vendor is bimodal',
+  sessions: 'Duration (minutes) and pages viewed for 3000 sessions; two user types',
+  box_metrics: 'Bandwidth, latency, packet loss, uptime for 150 boxes; box_id is an identifier',
+  wind_field: 'Wind direction (degrees) and speed (m/s) on a 12 × 8 grid around a low-pressure center',
+  user_overlap: 'Size and overlap of VOD, live, and member users (10k users); intersections joined with &',
+  search_terms: '40 hot search terms and their counts',
+  plan_quota: 'Bandwidth quotas (TB) for two plans over 90 days with tier changes',
+  city_metrics: 'Users (10k), ARPU (CNY), and YoY growth (%) across 12 cities',
+  error_codes: 'Occurrences of 15 error codes; a few dominate',
+  dau_forecast: '45-day DAU forecast (10k) with an 80% prediction interval that widens over time',
+  vendor_bandwidth_yoy: 'Daily average bandwidth of 8 vendors in 2025 and 2026 (Tbps)',
+  app_downloads_weekly: 'Weekly downloads for 6 apps over 10 weeks (10k); ranks keep swapping',
+  daily_active: 'Daily active users (10k) over 20 weeks; higher on weekends and during the National Day holiday',
+  release_plan: '8 tasks of a release with owning team and start/end dates',
+  province_users: 'Users by province (10k); higher on the coast, lower in the west; no data for Taiwan/HK/Macao',
+  province_quarterly: 'Boxes by province for 2026 Q1–Q4; western provinces grow faster each quarter',
+  country_traffic: 'Visits by country (10k); mixes Chinese names, English names, and ISO codes',
+  box_locations: 'Lat/lng of 4000 boxes clustered around several city groups; 4 vendors',
+  city_requests: 'Requests (10k) and region for 30 cities',
+  od_requests: 'Cross-city dispatch requests: source city → destination city with daily detail',
+  world_routes: 'International back-to-origin links: China to countries (Gbps)',
+  vehicle_tracks: 'One day of GPS tracks for 3 patrol vehicles (Shanghai, every 5 minutes)',
+};
+const tableRowsFor = (lang) => GROUPS.map(([g, items]) => {
+  const title = lang === 'en' ? EN_GROUP[g] ?? g : g;
+  const rs = [`<tr><th colspan="3" align="left">${title}</th></tr>`];
   for (let i = 0; i < items.length; i += 3) {
-    const part = items.slice(i, i + 3).map(cell);
+    const part = items.slice(i, i + 3).map(([, s]) => {
+      const label = lang === 'en' ? (LABEL_EN[s.chart] ?? CHARTS[s.chart].label) : CHARTS[s.chart].label;
+      return `<td align="center" width="33%"><img src="docs/images/${s.chart}.png" width="280" height="210" alt="${s.chart}"><br><code>${s.chart}</code> ${label}</td>`;
+    });
     while (part.length < 3) part.push('<td></td>');
     rs.push(`<tr>\n${part.join('\n')}\n</tr>`);
   }
   return rs.join('\n');
 }).join('\n');
-const roleText = (d) => Object.entries(d.roles).map(([k, r]) => `${k}${r.required ? '' : '（可选）'}`).join('，');
-const sceneRows = GROUPS.flatMap(([, items]) => items.map(([name, s]) => `| \`${s.chart}\` | ${CHARTS[s.chart].label} | ${CHARTS[s.chart].when} | ${roleText(CHARTS[s.chart])} | \`${name}\` ${DATASETS[name].desc} |`));
+const roleText = (d, lang) => Object.entries(d.roles).map(([k, r]) => `${k}${r.required ? '' : lang === 'en' ? ' (optional)' : '（可选）'}`).join(lang === 'en' ? ', ' : '，');
+const sceneRowsFor = (lang) => GROUPS.flatMap(([, items]) => items.map(([name, s]) => {
+  const d = CHARTS[s.chart];
+  const label = lang === 'en' ? (LABEL_EN[s.chart] ?? d.label) : d.label;
+  const when = lang === 'en' ? (WHEN_EN[s.chart] ?? d.when) : d.when;
+  const desc = lang === 'en' ? (EN_DESC[name] ?? '') : DATASETS[name].desc;
+  return `| \`${s.chart}\` | ${label} | ${when} | ${roleText(d, lang)} | \`${name}\` ${desc} |`;
+}));
 const block = (tag, body) => `<!-- ${tag}:start -->\n${body}\n<!-- ${tag}:end -->`;
 const swap = (text, tag, body) => {
   const re = new RegExp(`<!-- ${tag}:start -->[\\s\\S]*?<!-- ${tag}:end -->`);
-  if (!re.test(text)) throw new Error(`README.md 缺少 <!-- ${tag}:start --> 标记`);
+  if (!re.test(text)) throw new Error(`README 缺少 <!-- ${tag}:start --> 标记`);
   return text.replace(re, block(tag, body));
 };
-let next = swap(readme, 'charts', `所有示例图尺寸相同（480×360），下表固定 3 列、每张图显示为 280×210。共 ${total} 种。\n\n<table>\n${tableRows}\n</table>`);
-next = swap(next, 'scenes', ['| 图表 | 名称 | 适用场景 | 字段通道 | 示例数据 |', '|---|---|---|---|---|', ...sceneRows].join('\n'));
-if (next !== readme) writeFileSync(readmePath, next);
+const updateReadme = (file, lang) => {
+  const path = join(ROOT, file);
+  const readme = readFileSync(path, 'utf8');
+  const chartsIntro = lang === 'en'
+    ? `All example charts share the same size (480×360); the table below uses 3 columns with each image shown at 280×210. ${total} chart types.`
+    : `所有示例图尺寸相同（480×360），下表固定 3 列、每张图显示为 280×210。共 ${total} 种。`;
+  const scenesHeader = lang === 'en'
+    ? ['| Chart | Name | When to use | Channels | Example data |', '|---|---|---|---|---|']
+    : ['| 图表 | 名称 | 适用场景 | 字段通道 | 示例数据 |', '|---|---|---|---|---|'];
+  let next = swap(readme, 'charts', `${chartsIntro}\n\n<table>\n${tableRowsFor(lang)}\n</table>`);
+  next = swap(next, 'scenes', [...scenesHeader, ...sceneRowsFor(lang)].join('\n'));
+  if (next !== readme) writeFileSync(path, next);
+};
+updateReadme('README.md', 'en');
+updateReadme('README.zh-CN.md', 'zh');
 
 console.error(`gallery/index.html：${charts.length} 张图；docs/images：${pngJobs.length} 张 PNG；README 图表表格 ${total} 种`);
