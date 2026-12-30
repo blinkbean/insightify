@@ -39,9 +39,9 @@ jobs:
           set -o pipefail
           npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
           python3 - <<'PY'
-log = open('/tmp/publish.log').read()
-msg = log[-1800:].replace('\r', '')
-for line in msg.splitlines():
-    print(line)
-print('::notice title=publish-log::' + msg.replace('\n', '\\n').replace('%', '%25'))
-PY
+          log = open('/tmp/publish.log').read()
+          msg = log[-1800:].replace('\r', '')
+          for line in msg.splitlines():
+              print(line)
+          print('::notice title=publish-log::' + msg.replace('\n', '\\n').replace('%', '%25'))
+          PY
