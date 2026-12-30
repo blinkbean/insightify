@@ -3,9 +3,20 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-30
+
+### Changed
+- 发布流程迁移到 **npm Trusted Publishing (OIDC)**：`release.yml` 移除 `NODE_AUTH_TOKEN`，GitHub Actions 推送 `v*` tag 自动发布，无需长期 token 或交互式 2FA。
+- 发布工作流使用 Node 22 + npm 11（满足 Trusted Publishing 要求 npm ≥ 11.5.1 且保持 canvas 预编译兼容）。
+
 ## [0.1.0] - 2026-12-25
 
 ### Added
+- **npm 发布**
+  - 包名定为 `@blinkbean/insightify`（`insightify` 已被 npm 占用），`publishConfig.access=public`。
+  - 新增 `insightify-install-skill` bin；全局安装提供 `insightify` / `insightify-basic` / `insightify-full` / `insightify-http`。
+  - 修复 `files` 遗漏 `assets/`（离线地理底图），否则 npm 安装后地图图报错。
+  - README / Skill 增加 `npm install -g @blinkbean/insightify`、`npx -y @blinkbean/insightify`、`npx skills add blinkbean/insightify` 用法。
 - **发布 npm + 跨平台**
   - `package.json` 增加 `files`、`engines (>=20)`、`exports`、`bin`、`license`、`keywords`。
   - `canvas` 与 `@antv/g2-ssr` 改为 `optionalDependencies`；PNG 不可用时给出明确提示，`format: both` 自动降级为仅 HTML。

@@ -11,17 +11,18 @@ description: 本地完整版图表能力（HTML/PNG、L7 WebGL 地图、仪表�
 
 ## 首次准备（需要一定基础）
 
-在 `insightify`（npm 包名 `insightify`）仓库根目录：
+npm 包名 `@blinkbean/insightify`，任选一种方式：
 
 ```bash
+# 方式 A：全局安装 npm 包（推荐，无需克隆仓库；安装全部能力含可选 canvas）
+npm install -g @blinkbean/insightify
+# 方式 B：仓库根目录
 bash setup.sh          # 安装依赖（含可选 canvas 原生包）+ 注册 Claude Code / Claude Desktop MCP
-# 或手动：
-npm install            # 需要 Node 20+；PNG 还需本机中文字体（CHART_FONT 可指定）
 ```
 
-- PNG 依赖 `canvas`（可选依赖）；缺失时 `--format both` 会降级为仅 HTML，`--format png` 会报错并提示原因。
+- PNG 依赖 `canvas`（可选依赖）；缺失时 `--format both` 会降级为仅 HTML，`--format png` 会报错并提示原因。需要 Node 20+，PNG 还需本机中文字体（`CHART_FONT` 可指定）。
 - L7 是 `@antv/l7`（已随 npm install 安装），HTML 才会用 L7，PNG 始终是 G2 静态版。
-- 安装完全版 Skill（会自动把本机项目路径写入 Skill，无需手动配置环境变量）：
+- 已全局安装时，CLI 直接用 PATH 上的 `insightify-full`；Skill 也可用 `insightify-install-skill full` 或仓库脚本安装（会自动把本机项目路径写入 Skill，无需手动配置环境变量）：
 
 ```bash
 npm run install:skill:full
@@ -80,7 +81,7 @@ CLI="node $CHART_HOME/src/cli-full.js"
 
 ## MCP / HTTP 接入
 
-- stdio MCP：`node src/server.js`（setup.sh 已可注册 claude mcp 配置）。
+- stdio MCP：已全局安装用 `npx -y @blinkbean/insightify`（或仓库内 `node src/server.js`；setup.sh 已可注册 claude mcp 配置）。
 - HTTP MCP：`npm run start:http`（默认 127.0.0.1:3000；HTTP 模式禁用本地 path，数据用 `url` / `data`）。
 - 工具：`list_charts` / `profile_data` / `recommend_chart` / `refine_chart` / `render_chart` / `render_dashboard`。
 - 路径安全：`CHART_ALLOWED_DIRS` 追加允许目录（默认项目/当前目录/CHART_OUT_DIR），HTTP 模式输出固定到 `CHART_OUT_DIR`，远程 URL 默认拦截内网。

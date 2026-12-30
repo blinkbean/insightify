@@ -28,44 +28,45 @@
 - 一份数据文件（`.csv` / `.tsv` / `.json` / `.jsonl`，含表头；示例见 `examples/data/`）。
 - 使用 nvm 时，MCP 配置请填写 `node` 绝对路径（`which node`）。
 
-### 1. 获取代码
+### 1. 安装（推荐 npm，无需克隆仓库）
+
+npm 包名为 **`@blinkbean/insightify`**。
+
+```bash
+# 基础版：全局 CLI，零原生依赖（仅 HTML）
+npm install -g @blinkbean/insightify --omit=optional
+# 完全版：全局 CLI，全部能力（可选 canvas 用于 PNG）
+npm install -g @blinkbean/insightify
+# 不全局安装，直接运行 stdio MCP 服务
+npx -y @blinkbean/insightify
+```
+
+更喜欢本地克隆？克隆仓库后运行 setup 脚本：
 
 ```bash
 git clone https://github.com/blinkbean/insightify.git
 cd insightify
-```
-
-### 2. 安装依赖
-
-**基础版（开箱即用，零原生依赖）**
-
-```bash
-bash setup-basic.sh
-# 等价手动安装：npm install --omit=optional
-```
-
-**完全版（完整能力，需本地安装环境）**
-
-```bash
-bash setup.sh        # 安装依赖并注册本机 Claude Code / Claude Desktop MCP
-# 仅安装依赖：npm install
+bash setup-basic.sh   # 基础版：等价于 npm install --omit=optional
+bash setup.sh         # 完全版：安装依赖并注册本机 Claude Code / Claude Desktop MCP
 ```
 
 Linux 如 PNG 缺少系统库：`sudo apt-get install libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2 fonts-noto-cjk`。
 
-### 3. 命令行使用
+全局安装会在 PATH 上提供 `insightify`（stdio MCP 服务）、`insightify-http`、`insightify-basic`、`insightify-full` 与 `insightify-install-skill`。
+
+### 2. 命令行使用
 
 ```bash
 # 数据画像（字段名以此为准）
-node src/cli-basic.js profile --path data.csv
+insightify-basic profile --path data.csv
 # 图表推荐（可选）
-node src/cli-basic.js recommend --path data.csv --intent auto
+insightify-basic recommend --path data.csv --intent auto
 # 渲染离线 HTML（基础版默认 HTML）
-node src/cli-basic.js render --path data.csv \
+insightify-basic render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --out-dir output --name demo
 # 完全版可输出 PNG / both，并支持 dashboard
-node src/cli-full.js render --path data.csv \
+insightify-full render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --format both --out-dir output --name demo
 ```
@@ -73,14 +74,19 @@ node src/cli-full.js render --path data.csv \
 - 把数据文件放在项目目录后可直接用 `--path data.csv`（其他位置填实际路径）；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。结果 JSON 中的 `files.html` / `files.png` 即输出路径。
 - **预览 HTML**：直接用浏览器打开 `files.html`（离线单文件）。在 `render` 后加 `--open` 可自动拉起默认浏览器（macOS `open`、Linux `xdg-open`、Windows `start`）。无桌面/远程环境可用静态服务器：`python3 -m http.server -d output 8000`，然后访问 `http://<主机>:8000/<name>.html`；MCP 客户端也可用返回的 `embed.html`（iframe 片段）嵌入页面。
 
-### 4. 接入 Agent（Skill）
+### 3. 接入 Agent（Skill）
 
 使用内置安装脚本安装基础版或完全版 Skill（默认安装到 `~/.agents/skills`），也可用 `--target` 指定宿主目录：
 
 ```bash
-npm run install:skill:basic                         # 安装 ~/.agents/skills/insightify-basic
-npm run install:skill:full                          # 安装 ~/.agents/skills/insightify-full
-node scripts/install-skill.mjs full --target ~/.claude/skills   # 自定义目录
+# 已 npm 全局安装
+insightify-install-skill basic                         # 安装 ~/.agents/skills/insightify-basic
+insightify-install-skill full                          # 安装 ~/.agents/skills/insightify-full
+insightify-install-skill full --target ~/.claude/skills   # 自定义目录
+# 或本地克隆仓库
+npm run install:skill:basic
+npm run install:skill:full
+node scripts/install-skill.mjs full --target ~/.claude/skills
 ```
 
 安装脚本会自动把本机项目路径写入已安装的 Skill，**无需手动设置 CHART_HOME**。如果是手动复制 Skill 目录，在项目目录内执行一次：
@@ -89,26 +95,31 @@ node scripts/install-skill.mjs full --target ~/.claude/skills   # 自定义目�
 export CHART_HOME="$PWD"
 ```
 
+也可以直接从 GitHub 用 skills CLI 安装：`npx skills add blinkbean/insightify`。这种方式不会绑定本地路径，需要 PATH 上已有 `insightify-basic` / `insightify-full`（来自 npm 全局安装）或手动设置 `CHART_HOME`。
+
 新开会话后直接描述需求，例如“分析 `/路径/data.csv` 并推荐图表后画出来”或“改成条形图，只看前 10 个”。
 
-### 5. 接入 MCP（仅完全版，可选）
+### 4. 接入 MCP（仅完全版，可选）
 
 ```bash
+# 仅 npm 安装，无需克隆
+claude mcp add insightify -- npx -y @blinkbean/insightify
+# 或本地克隆仓库
 bash setup.sh
 # 或手动：claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
 ```
 
 重启客户端后生效；JSON 配置见“接入 agent”。
 
-### 6. 常用操作与排错
+### 5. 常用操作与排错
 
 | 场景 | 做法 |
 |---|---|
-| 修改已有图表 | `node src/cli-basic.js refine --spec-file spec.json --instruction "改成柱状图，top 10"` |
+| 修改已有图表 | `insightify-basic refine --spec-file spec.json --instruction "改成柱状图，top 10"` |
 | 处理可读性建议 | 查看 `render` 返回的 `lint` / `fixes`，将 `fixes[i].fix` 合并进 spec 后重画 |
 | 过滤 / 派生字段 | 在 spec 中使用 `filter` / `calc` |
 | 复杂参数 | `--spec-file spec.json` 或 `--payload '{"tool":"render","args":{...}}'` |
-| 安装自检 | `node src/cli-basic.js version` / `node src/cli-full.js version`；`npm test` |
+| 安装自检 | `insightify-basic version` / `insightify-full version`；`npm test` |
 | 路径白名单 | `CHART_ALLOWED_DIRS=/目录1:/目录2` |
 | PNG / 字体问题 | 检查 canvas、设置 `CHART_FONT`，或改用 `--format html` |
 | 基础版缺失能力 | PNG / L7 / dashboard / URL 请使用完全版 `src/cli-full.js` |
@@ -537,6 +548,20 @@ claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
 ```
 
 把 `/绝对路径/node`（用 `which node` 获取）和 `/绝对路径/insightify` 换成你的实际路径；nvm 用户的 `node` 包装函数可能有异常，请直接填写 `which node` 输出的绝对路径。
+
+只用 npm 包（无需克隆）时：
+
+```json
+{
+  "mcpServers": {
+    "insightify": {
+      "command": "npx",
+      "args": ["-y", "@blinkbean/insightify"],
+      "env": { "CHART_OUT_DIR": "/你的输出目录/charts" }
+    }
+  }
+}
+```
 
 ## HTTP 模式与 Docker
 

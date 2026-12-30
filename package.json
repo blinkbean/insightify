@@ -1,6 +1,6 @@
 {
-  "name": "insightify",
-  "version": "0.1.0",
+  "name": "@blinkbean/insightify",
+  "version": "0.1.1",
   "type": "module",
   "description": "insightify: privacy-first local chart generation and validation for AI agents (profile → recommend → lint → render); current renderer built on AntV G2 / L7 with extensible adapters",
   "author": "blinkbean (https://github.com/blinkbean)",
@@ -37,10 +37,12 @@
     "insightify": "src/server.js",
     "insightify-http": "src/http.js",
     "insightify-basic": "src/cli-basic.js",
-    "insightify-full": "src/cli-full.js"
+    "insightify-full": "src/cli-full.js",
+    "insightify-install-skill": "scripts/install-skill.mjs"
   },
   "files": [
     "src",
+    "assets",
     "types",
     "scripts",
     "config",
@@ -100,5 +102,8 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.4"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

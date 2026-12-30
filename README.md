@@ -28,44 +28,45 @@ Both editions share the same core code and differ only in entry points and Skill
 - A data file (`.csv` / `.tsv` / `.json` / `.jsonl` with a header row; examples in `examples/data/`).
 - With nvm, use the absolute `node` path (`which node`) in MCP configs.
 
-### 1. Get the code
+### 1. Install (npm recommended, no clone needed)
+
+The package is published on npm as **`@blinkbean/insightify`**.
+
+```bash
+# Basic: global CLI, zero native dependencies (HTML only)
+npm install -g @blinkbean/insightify --omit=optional
+# Full: global CLI with all capabilities (optional canvas for PNG)
+npm install -g @blinkbean/insightify
+# Run the stdio MCP server without a global install
+npx -y @blinkbean/insightify
+```
+
+Prefer a local clone? Clone the repo and run the setup script instead:
 
 ```bash
 git clone https://github.com/blinkbean/insightify.git
 cd insightify
-```
-
-### 2. Install dependencies
-
-**Basic (out of the box, zero native dependencies)**
-
-```bash
-bash setup-basic.sh
-# equivalent: npm install --omit=optional
-```
-
-**Full (all capabilities, local setup required)**
-
-```bash
-bash setup.sh        # installs dependencies and registers Claude Code / Claude Desktop MCP
-# dependencies only: npm install
+bash setup-basic.sh   # Basic: equivalent to npm install --omit=optional
+bash setup.sh         # Full: installs dependencies and registers Claude Code / Claude Desktop MCP
 ```
 
 On Linux, PNG rendering needs system libraries: `sudo apt-get install libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2 fonts-noto-cjk`.
 
-### 3. CLI usage
+Global installs put `insightify` (stdio MCP server), `insightify-http`, `insightify-basic`, `insightify-full`, and `insightify-install-skill` on your PATH.
+
+### 2. CLI usage
 
 ```bash
 # Profile data (use the field names it reports)
-node src/cli-basic.js profile --path data.csv
+insightify-basic profile --path data.csv
 # Recommend charts (optional)
-node src/cli-basic.js recommend --path data.csv --intent auto
+insightify-basic recommend --path data.csv --intent auto
 # Render offline HTML (Basic defaults to HTML)
-node src/cli-basic.js render --path data.csv \
+insightify-basic render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --out-dir output --name demo
 # Full edition can output PNG / both and supports dashboard
-node src/cli-full.js render --path data.csv \
+insightify-full render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --format both --out-dir output --name demo
 ```
@@ -73,14 +74,19 @@ node src/cli-full.js render --path data.csv \
 - The output JSON reports `files.html` / `files.png` paths. To read or write other directories, set `CHART_ALLOWED_DIRS=/your/data/dir`.
 - **Previewing HTML**: open `files.html` directly in any browser (it is a single offline file). Add `--open` to `render` to launch the default browser automatically (`open` on macOS, `xdg-open` on Linux, `start` on Windows). In a headless/remote environment, serve the output folder with any static server, e.g. `python3 -m http.server -d output 8000`, then visit `http://<host>:8000/<name>.html`. MCP clients can also use the returned `embed.html` iframe snippet or invite the agent to describe the generated `notes` / `lint`.
 
-### 4. Connect an Agent (Skill)
+### 3. Connect an Agent (Skill)
 
 Install the Basic or Full skill with the bundled installer (defaults to `~/.agents/skills`), or pass `--target` for a host-specific directory:
 
 ```bash
-npm run install:skill:basic                         # installs ~/.agents/skills/insightify-basic
-npm run install:skill:full                          # installs ~/.agents/skills/insightify-full
-node scripts/install-skill.mjs full --target ~/.claude/skills   # custom directory
+# from an npm global install
+insightify-install-skill basic                         # installs ~/.agents/skills/insightify-basic
+insightify-install-skill full                          # installs ~/.agents/skills/insightify-full
+insightify-install-skill full --target ~/.claude/skills   # custom directory
+# or from a local clone
+npm run install:skill:basic
+npm run install:skill:full
+node scripts/install-skill.mjs full --target ~/.claude/skills
 ```
 
 The installer writes this project's path directly into the installed Skill, so no manual environment variable is needed. If you copy a Skill folder manually instead, run this once inside the project directory:
@@ -89,26 +95,31 @@ The installer writes this project's path directly into the installed Skill, so n
 export CHART_HOME="$PWD"
 ```
 
+You can also install the skills straight from GitHub with the skills CLI: `npx skills add blinkbean/insightify`. That route does not bind a local path, so make sure `insightify-basic` / `insightify-full` is on your PATH (from the npm global install) or set `CHART_HOME`.
+
 After opening a new session, describe the task in natural language, e.g. "profile `/path/data.csv`, recommend a chart, and render it" or "change it to a bar chart, top 10 only".
 
-### 5. Connect MCP (Full edition only, optional)
+### 4. Connect MCP (Full edition only, optional)
 
 ```bash
+# npm only, no clone
+claude mcp add insightify -- npx -y @blinkbean/insightify
+# or from a local clone
 bash setup.sh
 # or manually: claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
 ```
 
 Restart the client to take effect; JSON config is in [Connect an agent](#connect-an-agent-mcp-full-edition).
 
-### 6. Common operations & troubleshooting
+### 5. Common operations & troubleshooting
 
 | Task | How |
 |---|---|
-| Modify an existing chart | `node src/cli-basic.js refine --spec-file spec.json --instruction "make it a bar chart, top 10"` |
+| Modify an existing chart | `insightify-basic refine --spec-file spec.json --instruction "make it a bar chart, top 10"` |
 | Handle readability lint | Inspect `lint` / `fixes` in the render result, merge `fixes[i].fix` into the spec, and re-render |
 | Filter / derive fields | Use `filter` / `calc` in the spec |
 | Complex arguments | `--spec-file spec.json` or `--payload '{"tool":"render","args":{...}}'` |
-| Verify installation | `node src/cli-basic.js version` / `node src/cli-full.js version`; `npm test` |
+| Verify installation | `insightify-basic version` / `insightify-full version`; `npm test` |
 | Path allowlist errors | Set `CHART_ALLOWED_DIRS=/dir1:/dir2` |
 | PNG / font issues | Check `canvas`, set `CHART_FONT`, or use `--format html` |
 | Missing feature in Basic | PNG / L7 / dashboard / URL require the Full edition (`src/cli-full.js`) |
@@ -538,6 +549,20 @@ Other MCP clients (JSON config):
 ```
 
 Replace `/absolute/path/node` (from `which node`) and `/absolute/path/insightify` with your real paths; nvm users should use the absolute path from `which node` because the wrapper may misbehave.
+
+Or, with the npm package only (no clone):
+
+```json
+{
+  "mcpServers": {
+    "insightify": {
+      "command": "npx",
+      "args": ["-y", "@blinkbean/insightify"],
+      "env": { "CHART_OUT_DIR": "/your/output/dir/charts" }
+    }
+  }
+}
+```
 
 ## HTTP mode and Docker
 

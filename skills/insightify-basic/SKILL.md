@@ -9,17 +9,26 @@ description: 本地零原生依赖的图表生成（HTML 离线文件）。当�
 
 ## 首次准备
 
-在 `insightify`（npm 包名 `insightify`）仓库根目录执行一次：
+npm 包名 `@blinkbean/insightify`，任选一种方式：
 
 ```bash
+# 方式 A：全局安装 npm 包（推荐，无需克隆仓库；HTML-only 可省略可选依赖）
+npm install -g @blinkbean/insightify --omit=optional
+# 方式 B：仓库根目录执行一次
 bash setup-basic.sh
 ```
 
-或手动：`npm install --omit=optional`。之后无需联网。
+安装后无需联网。
 
 ## 定位 CLI
 
-推荐使用仓库自带安装脚本（会自动把本机项目路径写入本 Skill，无需手动配置环境变量）：
+已全局安装时直接用 PATH 上的命令：
+
+```bash
+CLI="insightify-basic"
+```
+
+或者使用仓库自带安装脚本（会自动把本机项目路径写入本 Skill，无需手动配置环境变量）：
 
 ```bash
 npm run install:skill:basic
