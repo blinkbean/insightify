@@ -1,6 +1,6 @@
 {
   "name": "@blinkbean/insightify",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "insightify: privacy-first local chart generation and validation for AI agents (profile → recommend → lint → render); current renderer built on AntV G2 / L7 with extensible adapters",
   "author": "blinkbean (https://github.com/blinkbean)",
@@ -34,10 +34,8 @@
     }
   },
   "bin": {
-    "insightify": "src/server.js",
+    "insightify": "src/cli.js",
     "insightify-http": "src/http.js",
-    "insightify-basic": "src/cli-basic.js",
-    "insightify-full": "src/cli-full.js",
     "insightify-install-skill": "scripts/install-skill.mjs"
   },
   "files": [
@@ -57,8 +55,7 @@
     "SECURITY.md",
     "LICENSE",
     "NOTICE",
-    "setup.sh",
-    "setup-basic.sh"
+    "setup.sh"
   ],
   "engines": {
     "node": ">=20"
@@ -78,10 +75,8 @@
   "scripts": {
     "start": "node src/server.js",
     "start:http": "node src/http.js",
-    "chart:basic": "node src/cli-basic.js",
-    "chart:full": "node src/cli-full.js",
-    "install:skill:basic": "node scripts/install-skill.mjs basic",
-    "install:skill:full": "node scripts/install-skill.mjs full",
+    "chart": "node src/cli.js",
+    "install:skill": "node scripts/install-skill.mjs",
     "test": "node --test test/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage test/*.test.js",
     "lint": "eslint .",

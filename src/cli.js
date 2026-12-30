@@ -1,7 +1,10 @@
-// 共享 CLI：基础版（HTML-only，零原生依赖）与完全版（全部能力）都通过这里执行。
-// 用法：node src/cli-basic.js <command> [--key value ...] 或 --payload '{"tool":"render","args":{...}}'
+#!/usr/bin/env node
+// 统一 CLI 入口：insightify <command> [--key value ...] 或 --payload '{"tool":"render","args":{...}}'
+// 所有能力都在同一入口：HTML/PNG 渲染、L7、dashboard、远程 URL、refine，以及 MCP stdio 服务（mcp 子命令）。
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { catalog } from './catalog.js';
 import { profileTool, recommendTool, renderTool, dashboardTool } from './core.js';
 import { refine } from './refine.js';
@@ -56,33 +59,25 @@ function sourceOf(opts) {
   return src;
 }
 
-function usage(edition) {
-  const basic = edition === 'basic';
+function usage() {
   return [
-    `insightify ${basic ? '基础版' : '完全版'} CLI (${PKG.name}@${PKG.version})`,
+    `insightify CLI (${PKG.name}@${PKG.version})`,
     '',
     '命令：',
     '  list                                列出支持的图表与选项',
-    '  profile  --path data.csv            数据画像（path / data；完全版还支持 url）',
+    '  profile  --path data.csv            数据画像（path / url / data）',
     '  recommend --path data.csv --intent trend [--fields {"x":"date","y":"value"}]',
-    '  render   --path data.csv --spec \'{"chart":"line","x":"date","y":"value"}\' [--out-dir output] [--name chart] [--open]',
-    basic ? '           （基础版固定输出 HTML，默认 --format html；--open 自动在浏览器打开）' : '           [--format png|html|both]',
+    '  render   --path data.csv --spec \'{"chart":"line","x":"date","y":"value"}\' [--format html|png|both] [--out-dir output] [--name chart] [--open]',
     '  refine   --spec \'{"chart":"line"}\' --instruction "改成柱状图"',
-    ...(basic ? [] : ['  dashboard --charts-file charts.json [--out-dir output] [--title "看板"]', '  dashboard --charts \'[{"spec":{"chart":"bar","x":"c","y":"v"}}]\'']),
+    '  dashboard --charts-file charts.json [--out-dir output] [--title "看板"]',
+    '  dashboard --charts \'[{"spec":{"chart":"bar","x":"c","y":"v"}}]\'',
+    '  mcp                                 启动 stdio MCP 服务（也可直接用 node src/server.js）',
     '',
     '便捷写法：--payload \'{"tool":"render","args":{"path":"data.csv","spec":{"chart":"bar","x":"c","y":"v"}}}\'',
     '或 --payload-file payload.json。复杂 spec 建议用 --spec-file / --payload。',
+    'render 默认输出离线 HTML；--format png / both 需要可选依赖 canvas（缺失时 both 自动降级为 HTML，png 报错）。',
     '环境变量 CHART_ALLOWED_DIRS / CHART_OUT_DIR 控制可读写目录，CHART_LANG=en 切换英文。',
   ].join('\n');
-}
-
-function catalogFor(edition) {
-  const c = catalog();
-  if (edition === 'basic') {
-    delete c.options?.engine;
-    delete c.options?.l7;
-  }
-  return { edition, ...c };
 }
 
 function openFile(file) {
@@ -92,7 +87,7 @@ function openFile(file) {
   if (r.error) throw new Error(`无法自动打开浏览器：${r.error.message}。请手动打开文件：${file}`);
 }
 
-async function dispatch(edition, cmd, rawOpts) {
+async function dispatch(cmd, rawOpts) {
   const opts = { ...rawOpts };
   if (opts.payloadFile) {
     const p = parseJson(readFileSync(opts.payloadFile, 'utf8'), 'payload');
@@ -103,16 +98,13 @@ async function dispatch(edition, cmd, rawOpts) {
     cmd = p.tool ?? p.command ?? cmd;
     Object.assign(opts, p.args ?? {});
   }
-  if (cmd === 'version' || opts.version) return { name: PKG.name, version: PKG.version, edition };
-  if (!cmd || cmd === 'help' || opts.help) { console.log(usage(edition)); return undefined; }
-  if (!['list', 'profile', 'recommend', 'render', 'refine', 'dashboard'].includes(cmd)) throw new Error(`未知命令 "${cmd}"。可用：list / profile / recommend / render / refine${edition === 'basic' ? '' : ' / dashboard'}`);
-  if (cmd === 'list') return catalogFor(edition);
-
-  if (edition === 'basic') {
-    if (cmd === 'dashboard') throw new Error('基础版不包含 dashboard；请使用完全版');
-    if (opts.url != null) throw new Error('基础版不支持远程 URL，请先把数据保存到本地并用 --path，或用 --data 传内联数组');
-    if (cmd === 'render' && opts.format != null && opts.format !== 'html') throw new Error('基础版只支持 HTML 输出（不包含 PNG 渲染）；需要 PNG 请使用完全版');
+  if (cmd === 'version' || opts.version) return { name: PKG.name, version: PKG.version };
+  if (!cmd || cmd === 'help' || opts.help) { console.log(usage()); return undefined; }
+  if (!['list', 'profile', 'recommend', 'render', 'refine', 'dashboard', 'mcp'].includes(cmd)) {
+    throw new Error(`未知命令 "${cmd}"。可用：list / profile / recommend / render / refine / dashboard / mcp`);
   }
+  if (cmd === 'list') return catalog();
+  if (cmd === 'mcp') { await import('./server.js'); return undefined; }
 
   if (cmd === 'profile') {
     return profileTool(sourceOf(opts));
@@ -135,9 +127,8 @@ async function dispatch(edition, cmd, rawOpts) {
   if (cmd === 'render') {
     const spec = jsonArg(opts, 'spec', 'specFile', 'spec');
     if (!spec) throw new Error('需要 --spec 或 --spec-file');
-    const format = opts.format != null ? String(opts.format) : (edition === 'basic' ? 'html' : 'png');
+    const format = opts.format != null ? String(opts.format) : 'html';
     if (!['png', 'html', 'both'].includes(format)) throw new Error('format 只能是 png | html | both');
-    if (edition === 'basic' && spec.engine === 'l7') throw new Error('基础版不包含 L7 渲染引擎；请去掉 engine 或使用完全版');
     const { result } = await renderTool({
       spec,
       format,
@@ -166,14 +157,24 @@ async function dispatch(edition, cmd, rawOpts) {
   throw new Error(`未知命令：${cmd}`);
 }
 
-export async function runCli(edition, argv = process.argv.slice(2)) {
+export async function runCli(argv = process.argv.slice(2)) {
   const { positionals, opts } = parseArgv(argv);
   const cmd = positionals[0];
   try {
-    const out = await dispatch(edition, cmd, opts);
+    const out = await dispatch(cmd, opts);
     if (out !== undefined) process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
   } catch (e) {
     process.stderr.write(`Error: ${e.message}\n`);
     process.exitCode = 1;
+  }
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+if (isMain) {
+  // MCP 客户端会用无参数方式启动（stdin 为管道，非 TTY）；兼容 `npx -y @blinkbean/insightify`。
+  if (process.argv.length <= 2 && !process.stdin.isTTY) {
+    await import('./server.js');
+  } else {
+    await runCli();
   }
 }

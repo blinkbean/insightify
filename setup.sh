@@ -1,6 +1,7 @@
 #!/bin/bash
-# 一键接入 insightify（包名 insightify）：装依赖 + 注册到 Claude Code / Claude Desktop
+# 一键接入 insightify：装依赖 + 注册到 Claude Code / Claude Desktop
 # 用法：bash setup.sh   （可带 --dry-run / --out-dir / --allowed 等参数，见 scripts/setup.mjs）
+# 只需 HTML、跳过原生可选依赖时：npm install --omit=optional && node scripts/setup.mjs --skip-install
 set -e
 cd "$(dirname "$0")"
 if ! command -v node >/dev/null 2>&1; then

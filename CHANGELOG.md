@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-30
+
+### Changed
+- **收敛为单一入口**：移除 Basic / Full 双版本与两套 Skill。
+  - 统一 CLI `insightify`（`src/cli.js`）：HTML/PNG/both、L7、dashboard、远程 URL、refine 全部可用，默认 `--format html`；新增 `mcp` 子命令启动 stdio MCP。
+  - 移除 `insightify-basic` / `insightify-full` / `setup-basic.sh`；`insightify` bin 改为统一 CLI（无参数且非 TTY 启动时仍兼容进入 stdio MCP）。
+  - 单一 Skill `skills/insightify/SKILL.md`；`insightify-install-skill` 不再需要版本参数；npm scripts 改为 `install:skill` / `chart`。
+  - 能力按实际依赖降级：缺少 `canvas` 时 `--format both` 自动降级为 HTML、`--format png` 明确报错；`--omit=optional` 保留为进阶安装选项（仅 HTML、跳过原生依赖）。
+
 ## [0.1.1] - 2026-12-30
 
 ### Changed

@@ -10,36 +10,34 @@
 
 本地化图表生成与校验工具：数据画像、推荐、渲染全部在本机完成，不访问网络。
 
-当前渲染层基于 **AntV G2 / L7** 实现（MIT 许可；归属、许可全文与商标声明见 [`NOTICE`](NOTICE)）。渲染通过适配模块接入引擎，后续版本可继续集成其他可视化库；完整说明见下方[开源许可与第三方组件](#开源许可与第三方组件)。
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><img src="docs/images/line.png" width="180" alt="折线图"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><img src="docs/images/column.png" width="180" alt="柱状图"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><img src="docs/images/pie.png" width="180" alt="饼图"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><img src="docs/images/od_map.png" width="180" alt="OD 流向地图"></a></td>
+</tr>
+</table>
 
-## 两个版本
-
-| 版本 | 适用用户 | 能力范围 | 接入方式 |
-|---|---|---|---|
-| **基础版** | 普通用户 / 快速出图 | 离线 HTML、核心图表、推荐、lint、基础注释；零原生依赖；不包含 PNG / L7 / dashboard / 远程 URL / HTTP | `bash setup-basic.sh` · Skill `skills/insightify-basic/SKILL.md` · CLI `npm run chart:basic -- ...` |
-| **完全版** | 具备本地安装与命令行基础、需要完整能力的用户 | 全部能力：PNG/HTML、L7 WebGL、geo、dashboard、HTTP、url、refine | `bash setup.sh` · Skill `skills/insightify-full/SKILL.md` · CLI `npm run chart:full -- ...` · MCP `src/server.js` |
-
-两版共用同一份核心代码，仅入口与 Skill 文档不同。复杂参数建议使用 `--payload '{"tool":"render","args":{...}}'` 或 `--spec-file`；基础版仅保留浏览器端“下载 PNG / 复制数据”按钮，服务端不生成 PNG。
+<p align="center"><sub>单文件离线 HTML · 58 种图表 · <a href="https://blinkbean.github.io/insightify/gallery/">在线预览</a> · <a href="#支持的图表">全部图表</a></sub></p>
 
 ## 快速开始
 
 ### 环境要求
 
-- Node.js 20+（`node -v` 确认）；无需 Python、数据库或外部服务。
-- 一份数据文件（`.csv` / `.tsv` / `.json` / `.jsonl`，含表头；示例见 `examples/data/`）。
-- 使用 nvm 时，MCP 配置请填写 `node` 绝对路径（`which node`）。
+Node.js 20+（`node -v` 确认；无需 Python、数据库或外部服务）及一份数据文件（`.csv` / `.tsv` / `.json` / `.jsonl`，含表头；示例见 `examples/data/`）。使用 nvm 时，MCP 配置请填写 `node` 绝对路径（`which node`）。
 
 ### 1. 安装（推荐 npm，无需克隆仓库）
 
 npm 包名为 [**`@blinkbean/insightify`**](https://www.npmjs.com/package/@blinkbean/insightify)。
 
 ```bash
-# 基础版：全局 CLI，零原生依赖（仅 HTML）
-npm install -g @blinkbean/insightify --omit=optional
-# 完全版：全局 CLI，全部能力（可选 canvas 用于 PNG）
+# 全局安装（推荐）：CLI + MCP；包含用于 PNG 的可选 canvas
 npm install -g @blinkbean/insightify
+# 仅 HTML：跳过原生可选依赖（PNG 不可用；`both` 自动降级为 HTML）
+npm install -g @blinkbean/insightify --omit=optional
 # 不全局安装，直接运行 stdio MCP 服务
-npx -y @blinkbean/insightify
+npx -y @blinkbean/insightify mcp
 ```
 
 更喜欢本地克隆？克隆仓库后运行 setup 脚本：
@@ -47,29 +45,29 @@ npx -y @blinkbean/insightify
 ```bash
 git clone https://github.com/blinkbean/insightify.git
 cd insightify
-bash setup-basic.sh   # 基础版：等价于 npm install --omit=optional
-bash setup.sh         # 完全版：安装依赖并注册本机 Claude Code / Claude Desktop MCP
+bash setup.sh   # 安装依赖并注册本机 Claude Code / Claude Desktop MCP
 ```
 
 Linux 如 PNG 缺少系统库：`sudo apt-get install libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2 fonts-noto-cjk`。
 
-全局安装会在 PATH 上提供 `insightify`（stdio MCP 服务）、`insightify-http`、`insightify-basic`、`insightify-full` 与 `insightify-install-skill`。
+全局安装会在 PATH 上提供 `insightify`（统一 CLI；`insightify mcp` 启动 stdio MCP 服务）、`insightify-http` 与 `insightify-install-skill`。
 
 ### 2. 命令行使用
 
 ```bash
 # 数据画像（字段名以此为准）
-insightify-basic profile --path data.csv
+insightify profile --path data.csv
 # 图表推荐（可选）
-insightify-basic recommend --path data.csv --intent auto
-# 渲染离线 HTML（基础版默认 HTML）
-insightify-basic render --path data.csv \
+insightify recommend --path data.csv --intent auto
+# 渲染离线 HTML（默认 --format html）
+insightify render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --out-dir output --name demo
-# 完全版可输出 PNG / both，并支持 dashboard
-insightify-full render --path data.csv \
+# PNG / both、L7 地理图、dashboard
+insightify render --path data.csv \
   --spec '{"chart":"bar","x":"类别字段","y":"数值字段"}' \
   --format both --out-dir output --name demo
+insightify dashboard --path data.csv --charts-file charts.json --out-dir output
 ```
 
 - 把数据文件放在项目目录后可直接用 `--path data.csv`（其他位置填实际路径）；读写其他目录时设置 `CHART_ALLOWED_DIRS=/数据目录`。结果 JSON 中的 `files.html` / `files.png` 即输出路径。
@@ -77,17 +75,15 @@ insightify-full render --path data.csv \
 
 ### 3. 接入 Agent（Skill）
 
-使用内置安装脚本安装基础版或完全版 Skill（默认安装到 `~/.agents/skills`），也可用 `--target` 指定宿主目录：
+使用内置安装脚本安装 Skill（默认安装到 `~/.agents/skills/insightify`），也可用 `--target` 指定宿主目录：
 
 ```bash
 # 已 npm 全局安装
-insightify-install-skill basic                         # 安装 ~/.agents/skills/insightify-basic
-insightify-install-skill full                          # 安装 ~/.agents/skills/insightify-full
-insightify-install-skill full --target ~/.claude/skills   # 自定义目录
+insightify-install-skill                                # 安装 ~/.agents/skills/insightify
+insightify-install-skill --target ~/.claude/skills      # 自定义目录
 # 或本地克隆仓库
-npm run install:skill:basic
-npm run install:skill:full
-node scripts/install-skill.mjs full --target ~/.claude/skills
+npm run install:skill
+node scripts/install-skill.mjs --target ~/.claude/skills
 ```
 
 安装脚本会自动把本机项目路径写入已安装的 Skill，**无需手动设置 CHART_HOME**。如果是手动复制 Skill 目录，在项目目录内执行一次：
@@ -96,15 +92,15 @@ node scripts/install-skill.mjs full --target ~/.claude/skills
 export CHART_HOME="$PWD"
 ```
 
-也可以直接从 GitHub 用 skills CLI 安装：`npx skills add blinkbean/insightify`。这种方式不会绑定本地路径，需要 PATH 上已有 `insightify-basic` / `insightify-full`（来自 npm 全局安装）或手动设置 `CHART_HOME`。
+也可以直接从 GitHub 用 skills CLI 安装：`npx skills add blinkbean/insightify`。这种方式不会绑定本地路径，需要 PATH 上已有 `insightify`（来自 npm 全局安装）或手动设置 `CHART_HOME`。
 
 新开会话后直接描述需求，例如“分析 `/路径/data.csv` 并推荐图表后画出来”或“改成条形图，只看前 10 个”。
 
-### 4. 接入 MCP（仅完全版，可选）
+### 4. 接入 MCP（可选）
 
 ```bash
 # 仅 npm 安装，无需克隆
-claude mcp add insightify -- npx -y @blinkbean/insightify
+claude mcp add insightify -- npx -y @blinkbean/insightify mcp
 # 或本地克隆仓库
 bash setup.sh
 # 或手动：claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
@@ -116,14 +112,13 @@ bash setup.sh
 
 | 场景 | 做法 |
 |---|---|
-| 修改已有图表 | `insightify-basic refine --spec-file spec.json --instruction "改成柱状图，top 10"` |
+| 修改已有图表 | `insightify refine --spec-file spec.json --instruction "改成柱状图，top 10"` |
 | 处理可读性建议 | 查看 `render` 返回的 `lint` / `fixes`，将 `fixes[i].fix` 合并进 spec 后重画 |
 | 过滤 / 派生字段 | 在 spec 中使用 `filter` / `calc` |
 | 复杂参数 | `--spec-file spec.json` 或 `--payload '{"tool":"render","args":{...}}'` |
-| 安装自检 | `insightify-basic version` / `insightify-full version`；`npm test` |
+| 安装自检 | `insightify version`；`npm test` |
 | 路径白名单 | `CHART_ALLOWED_DIRS=/目录1:/目录2` |
 | PNG / 字体问题 | 检查 canvas、设置 `CHART_FONT`，或改用 `--format html` |
-| 基础版缺失能力 | PNG / L7 / dashboard / URL 请使用完全版 `src/cli-full.js` |
 
 ```
 profile_data      数据画像（代码）：字段类型、角色、基数、分布、时间粒度
@@ -136,6 +131,16 @@ render_chart      校验 + 整理数据（聚合、Top-N、排序、累计）→
       ↓
 lint              可读性检查：量级差、类别过多、切片过小 → 给出改法
 ```
+
+## 能力概览
+
+一个包、一个 CLI（`insightify`）、一个 Skill（`insightify`），无需在版本之间选择：
+
+- **离线 HTML 图表（默认）**：单个自包含文件，带隐藏数据表、复制数据按钮与浏览器端“下载 PNG”按钮；零原生依赖即可运行。
+- **服务端 PNG / both**：由可选依赖 `canvas` + `@antv/g2-ssr` 提供；不可用时 `--format both` 自动降级为仅 HTML，`--format png` 会说明原因。
+- **全部图表类型、推荐、lint、refine、注释与趋势线**，以及 L7 WebGL 地理图（`engine: "l7"`）、多图 dashboard、远程 URL 数据、MCP（stdio / HTTP）。
+
+复杂参数建议使用 `--payload '{"tool":"render","args":{...}}'` 或 `--spec-file`。
 
 ## 能力预览
 
@@ -480,7 +485,7 @@ open gallery/index.html
 
 数据层面的错误会直接报错，不出图：字段不存在、类型不匹配、饼图 / 漏斗 / 桑基图出现负值、桑基图有环、仪表盘多行却没传 aggregate。
 
-## 一键接入（完全版 MCP，推荐，不用记命令）
+## 一键接入（推荐，不用记命令）
 
 在项目目录运行：
 
@@ -512,8 +517,8 @@ bash setup.sh
 进入你克隆 / 解压后的 `insightify` 目录：
 
 ```bash
-npm install                  # 完全版（含可选 canvas）；.npmrc 已把 canvas 预编译包指向 npmmirror
-npm install --omit=optional  # 基础版，零原生依赖
+npm install                  # 含可选 canvas（用于 PNG）；.npmrc 已把 canvas 预编译包指向 npmmirror
+npm install --omit=optional  # 跳过原生可选依赖（仅 HTML；PNG 不可用）
 npm test                     # 单元测试
 npm run gallery              # 可选：生成示例数据、gallery/index.html 和 docs/images/*.png
 ```
@@ -526,7 +531,7 @@ npm run gallery              # 可选：生成示例数据、gallery/index.html 
 
 `vendor/` 里存了 G2、g2-ssr、canvas、MCP SDK 的 tarball，作为版本存档。
 
-## 接入 agent（MCP，完全版）
+## 接入 agent（MCP）
 
 Claude Code：
 
@@ -557,7 +562,7 @@ claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
   "mcpServers": {
     "insightify": {
       "command": "npx",
-      "args": ["-y", "@blinkbean/insightify"],
+      "args": ["-y", "@blinkbean/insightify", "mcp"],
       "env": { "CHART_OUT_DIR": "/你的输出目录/charts" }
     }
   }
@@ -637,6 +642,7 @@ src/
   legendfilter.js 分面地图、方格地图的色标筛选
   darkmode.js    暗色主题换色规则
   core.js        工具实现，带数据缓存
+  cli.js         统一 CLI 入口（图表 / dashboard / refine / mcp）；被非 TTY 客户端无参数启动时也会进入 stdio MCP
   server.js      MCP 注册
 scripts/
   gen-examples.js  生成示例数据
@@ -650,7 +656,7 @@ test/              单元测试
 
 ## 开源许可与第三方组件
 
-本项目以 [MIT License](LICENSE) 发布。当前渲染层基于以下 AntV 开源项目，按其 MIT 许可保留归属声明（完整许可文本见 [`NOTICE`](NOTICE)）：
+本项目以 [MIT License](LICENSE) 发布。当前渲染层基于 **AntV G2 / L7** 实现（MIT 许可；归属、许可全文与商标声明见 [`NOTICE`](NOTICE)）；渲染通过适配模块接入引擎，后续版本可继续集成其他可视化库。以下是所使用的 AntV 开源项目，按其 MIT 许可保留归属声明（完整许可文本见 [`NOTICE`](NOTICE)）：
 
 | 组件 | 许可 | 用途 |
 |---|---|---|

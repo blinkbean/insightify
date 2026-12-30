@@ -10,36 +10,34 @@ English | [简体中文](README.zh-CN.md)
 
 Local chart generation and validation tool: data profiling, chart recommendation, and rendering all happen on your machine — no network by default.
 
-The current rendering layer is built on **AntV G2 / L7** (MIT licensed; see [`NOTICE`](NOTICE) for attribution, full license text, and trademark notices). Rendering is accessed through adapters, so additional visualization libraries can be integrated in future releases; see [License & third-party components](#license--third-party-components).
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-line"><img src="docs/images/line.png" width="180" alt="line chart"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-column"><img src="docs/images/column.png" width="180" alt="column chart"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-pie"><img src="docs/images/pie.png" width="180" alt="pie chart"></a></td>
+<td align="center" width="25%"><a href="https://blinkbean.github.io/insightify/gallery/#chart-od_map"><img src="docs/images/od_map.png" width="180" alt="OD map"></a></td>
+</tr>
+</table>
 
-## Two editions
-
-| Edition | Intended users | Capabilities | Entry points |
-|---|---|---|---|
-| **Basic** | General users / quick charting | Offline HTML, core charts, recommendation, lint, basic annotations; zero native dependencies; excludes PNG / L7 / dashboard / remote URL / HTTP | `bash setup-basic.sh` · Skill `skills/insightify-basic/SKILL.md` · CLI `npm run chart:basic -- ...` |
-| **Full** | Users with a local setup who need all capabilities | Everything: PNG/HTML, L7 WebGL, geo, dashboard, HTTP, URL, refine | `bash setup.sh` · Skill `skills/insightify-full/SKILL.md` · CLI `npm run chart:full -- ...` · MCP `src/server.js` |
-
-Both editions share the same core code and differ only in entry points and Skill docs. Complex arguments are best passed with `--payload '{"tool":"render","args":{...}}'` or `--spec-file`; the Basic edition keeps the browser-side "Download PNG / Copy data" buttons but does not render PNG on the server.
+<p align="center"><sub>One-file offline HTML · 58 chart types · <a href="https://blinkbean.github.io/insightify/gallery/">live gallery</a> · <a href="#supported-charts">all charts</a></sub></p>
 
 ## Quick start
 
 ### Requirements
 
-- Node.js 20+ (check with `node -v`); no Python, database, or external service required.
-- A data file (`.csv` / `.tsv` / `.json` / `.jsonl` with a header row; examples in `examples/data/`).
-- With nvm, use the absolute `node` path (`which node`) in MCP configs.
+Node.js 20+ (no Python, database, or external service required) and a local data file (`.csv` / `.tsv` / `.json` / `.jsonl` with a header row; examples in `examples/data/`). With nvm, use the absolute `node` path (`which node`) in MCP configs.
 
 ### 1. Install (npm recommended, no clone needed)
 
 The package is published on npm as [**`@blinkbean/insightify`**](https://www.npmjs.com/package/@blinkbean/insightify).
 
 ```bash
-# Basic: global CLI, zero native dependencies (HTML only)
-npm install -g @blinkbean/insightify --omit=optional
-# Full: global CLI with all capabilities (optional canvas for PNG)
+# Global install (recommended): CLI + MCP; includes optional canvas for PNG
 npm install -g @blinkbean/insightify
+# HTML-only install: skip native optional dependencies (PNG unavailable; `both` degrades to HTML)
+npm install -g @blinkbean/insightify --omit=optional
 # Run the stdio MCP server without a global install
-npx -y @blinkbean/insightify
+npx -y @blinkbean/insightify mcp
 ```
 
 Prefer a local clone? Clone the repo and run the setup script instead:
@@ -47,29 +45,29 @@ Prefer a local clone? Clone the repo and run the setup script instead:
 ```bash
 git clone https://github.com/blinkbean/insightify.git
 cd insightify
-bash setup-basic.sh   # Basic: equivalent to npm install --omit=optional
-bash setup.sh         # Full: installs dependencies and registers Claude Code / Claude Desktop MCP
+bash setup.sh   # installs dependencies and registers Claude Code / Claude Desktop MCP
 ```
 
 On Linux, PNG rendering needs system libraries: `sudo apt-get install libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2 fonts-noto-cjk`.
 
-Global installs put `insightify` (stdio MCP server), `insightify-http`, `insightify-basic`, `insightify-full`, and `insightify-install-skill` on your PATH.
+Global installs put `insightify` (unified CLI; `insightify mcp` starts the stdio MCP server), `insightify-http`, and `insightify-install-skill` on your PATH.
 
 ### 2. CLI usage
 
 ```bash
 # Profile data (use the field names it reports)
-insightify-basic profile --path data.csv
+insightify profile --path data.csv
 # Recommend charts (optional)
-insightify-basic recommend --path data.csv --intent auto
-# Render offline HTML (Basic defaults to HTML)
-insightify-basic render --path data.csv \
+insightify recommend --path data.csv --intent auto
+# Render offline HTML (default --format html)
+insightify render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --out-dir output --name demo
-# Full edition can output PNG / both and supports dashboard
-insightify-full render --path data.csv \
+# PNG / both, L7 geo charts, dashboard
+insightify render --path data.csv \
   --spec '{"chart":"bar","x":"category","y":"value"}' \
   --format both --out-dir output --name demo
+insightify dashboard --path data.csv --charts-file charts.json --out-dir output
 ```
 
 - The output JSON reports `files.html` / `files.png` paths. To read or write other directories, set `CHART_ALLOWED_DIRS=/your/data/dir`.
@@ -77,17 +75,15 @@ insightify-full render --path data.csv \
 
 ### 3. Connect an Agent (Skill)
 
-Install the Basic or Full skill with the bundled installer (defaults to `~/.agents/skills`), or pass `--target` for a host-specific directory:
+Install the bundled Skill (defaults to `~/.agents/skills/insightify`), or pass `--target` for a host-specific directory:
 
 ```bash
 # from an npm global install
-insightify-install-skill basic                         # installs ~/.agents/skills/insightify-basic
-insightify-install-skill full                          # installs ~/.agents/skills/insightify-full
-insightify-install-skill full --target ~/.claude/skills   # custom directory
+insightify-install-skill                                # installs ~/.agents/skills/insightify
+insightify-install-skill --target ~/.claude/skills      # custom directory
 # or from a local clone
-npm run install:skill:basic
-npm run install:skill:full
-node scripts/install-skill.mjs full --target ~/.claude/skills
+npm run install:skill
+node scripts/install-skill.mjs --target ~/.claude/skills
 ```
 
 The installer writes this project's path directly into the installed Skill, so no manual environment variable is needed. If you copy a Skill folder manually instead, run this once inside the project directory:
@@ -96,34 +92,33 @@ The installer writes this project's path directly into the installed Skill, so n
 export CHART_HOME="$PWD"
 ```
 
-You can also install the skills straight from GitHub with the skills CLI: `npx skills add blinkbean/insightify`. That route does not bind a local path, so make sure `insightify-basic` / `insightify-full` is on your PATH (from the npm global install) or set `CHART_HOME`.
+You can also install the skill straight from GitHub with the skills CLI: `npx skills add blinkbean/insightify`. That route does not bind a local path, so make sure `insightify` is on your PATH (from the npm global install) or set `CHART_HOME`.
 
 After opening a new session, describe the task in natural language, e.g. "profile `/path/data.csv`, recommend a chart, and render it" or "change it to a bar chart, top 10 only".
 
-### 4. Connect MCP (Full edition only, optional)
+### 4. Connect MCP (optional)
 
 ```bash
 # npm only, no clone
-claude mcp add insightify -- npx -y @blinkbean/insightify
+claude mcp add insightify -- npx -y @blinkbean/insightify mcp
 # or from a local clone
 bash setup.sh
 # or manually: claude mcp add insightify -- "$(which node)" "$PWD/src/server.js"
 ```
 
-Restart the client to take effect; JSON config is in [Connect an agent](#connect-an-agent-mcp-full-edition).
+Restart the client to take effect; JSON config is in [Connect an agent](#connect-an-agent-mcp).
 
 ### 5. Common operations & troubleshooting
 
 | Task | How |
 |---|---|
-| Modify an existing chart | `insightify-basic refine --spec-file spec.json --instruction "make it a bar chart, top 10"` |
+| Modify an existing chart | `insightify refine --spec-file spec.json --instruction "make it a bar chart, top 10"` |
 | Handle readability lint | Inspect `lint` / `fixes` in the render result, merge `fixes[i].fix` into the spec, and re-render |
 | Filter / derive fields | Use `filter` / `calc` in the spec |
 | Complex arguments | `--spec-file spec.json` or `--payload '{"tool":"render","args":{...}}'` |
-| Verify installation | `insightify-basic version` / `insightify-full version`; `npm test` |
+| Verify installation | `insightify version`; `npm test` |
 | Path allowlist errors | Set `CHART_ALLOWED_DIRS=/dir1:/dir2` |
 | PNG / font issues | Check `canvas`, set `CHART_FONT`, or use `--format html` |
-| Missing feature in Basic | PNG / L7 / dashboard / URL require the Full edition (`src/cli-full.js`) |
 
 ```
 profile_data      data profiling (code): field types, roles, cardinality, distribution, granularity
@@ -136,6 +131,16 @@ render_chart      validate + prepare data (aggregate, Top-N, sort, cumulative) �
       ↓
 lint              readability checks: scale gaps, too many categories, tiny slices → concrete fixes
 ```
+
+## Capabilities
+
+One package, one CLI (`insightify`), one Skill (`insightify`) — no editions to choose between:
+
+- **Offline HTML charts** (default): single self-contained file with hidden data table, copy-data button, and browser-side "Download PNG" button; zero native dependencies.
+- **Server-side PNG / both** via the optional `canvas` + `@antv/g2-ssr` dependencies. If they are unavailable, `--format both` degrades to HTML-only and `--format png` explains why.
+- **All chart types, recommendation, lint, refine, annotations, trends**, plus L7 WebGL geo charts (`engine: "l7"`), multi-chart dashboards (`dashboard`), remote URL input, and MCP (stdio / HTTP).
+
+Complex arguments are best passed with `--payload '{"tool":"render","args":{...}}'` or `--spec-file`.
 
 ## Capability preview
 
@@ -481,7 +486,7 @@ When `lint` is non-empty, the agent should adjust the spec and re-render. Built-
 
 Data-level errors fail directly without rendering: missing fields, type mismatch, negative values in pie / funnel / sankey, cycles in sankey, gauge with multiple rows but no `aggregate`.
 
-## One-click setup (Full MCP, recommended)
+## One-click setup (recommended)
 
 Run from the project directory:
 
@@ -513,8 +518,8 @@ Restart the app afterwards and try "profile the data first, then recommend a cha
 From your cloned / extracted `insightify` directory:
 
 ```bash
-npm install                  # Full edition (includes optional canvas); .npmrc points canvas prebuilds to npmmirror
-npm install --omit=optional  # Basic edition, zero native dependencies
+npm install                  # includes optional canvas for PNG; .npmrc points canvas prebuilds to npmmirror
+npm install --omit=optional  # skip native optional dependencies (HTML-only; PNG unavailable)
 npm test                     # unit tests
 npm run gallery              # optional: generate example data, gallery/index.html, and docs/images/*.png
 ```
@@ -527,7 +532,7 @@ npm run gallery              # optional: generate example data, gallery/index.ht
 
 `vendor/` stores tarballs of G2, g2-ssr, canvas, and the MCP SDK as version archives.
 
-## Connect an agent (MCP, Full edition)
+## Connect an agent (MCP)
 
 Claude Code:
 
@@ -558,7 +563,7 @@ Or, with the npm package only (no clone):
   "mcpServers": {
     "insightify": {
       "command": "npx",
-      "args": ["-y", "@blinkbean/insightify"],
+      "args": ["-y", "@blinkbean/insightify", "mcp"],
       "env": { "CHART_OUT_DIR": "/your/output/dir/charts" }
     }
   }
@@ -639,7 +644,7 @@ src/
   darkmode.js    dark theme color mapping
   subtitle.js     auto subtitle helper
   core.js        tool implementations with data cache and reproducibility meta
-  cli.js / cli-basic.js / cli-full.js  shared CLI and Basic / Full entry points
+  cli.js         unified CLI entry (charts / dashboard / refine / mcp); also starts stdio MCP when invoked with no args by a non-TTY client
   server.js      MCP stdio registration
   http.js        Streamable HTTP MCP server
 scripts/
@@ -654,7 +659,7 @@ Adding a chart type: define it in `catalog.js`, convert it in `g2spec.js`, add r
 
 ## License & third-party components
 
-This project is released under the [MIT License](LICENSE). The current rendering layer uses the AntV projects below; attribution and the MIT permission notice are retained in [`NOTICE`](NOTICE):
+This project is released under the [MIT License](LICENSE). The current rendering layer is built on **AntV G2 / L7** (MIT licensed; see [`NOTICE`](NOTICE) for attribution, full license text, and trademark notices). Rendering is accessed through adapters, so additional visualization libraries can be integrated in future releases. The AntV projects below are used; attribution and the MIT permission notice are retained in [`NOTICE`](NOTICE):
 
 | Component | License | Use |
 |---|---|---|
