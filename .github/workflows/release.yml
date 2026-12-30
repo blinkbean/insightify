@@ -34,11 +34,4 @@ jobs:
       - run: npm test
       # No NODE_AUTH_TOKEN: npm CLI detects the GitHub Actions OIDC environment
       # and exchanges id-token for a short-lived publish credential.
-      - name: Publish to npm
-        run: |
-          set +e
-          npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
-          code=${PIPESTATUS[0]}
-          msg=$(tail -n 60 /tmp/publish.log | tr '\n' '|' | cut -c1-3500)
-          echo "::notice title=publish-log::$msg"
-          exit $code
+      - run: npm publish --provenance --access public
