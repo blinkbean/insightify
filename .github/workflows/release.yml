@@ -29,27 +29,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libcairo2 libpango-1.0-0 libjpeg-turbo8 libgif7 librsvg2-2 fonts-noto-cjk
-      - name: Install dependencies
-        run: |
-          set +e
-          npm ci 2>&1 | tee /tmp/npm-ci.log
-          code=${PIPESTATUS[0]}
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 30 /tmp/npm-ci.log | tr '\n' '|' | cut -c1-4000)
-            echo "::error title=npm-ci-failed::$msg"
-            exit "$code"
-          fi
+      - run: npm ci
       - run: npm run lint
       - run: npm test
       # No NODE_AUTH_TOKEN: npm CLI detects the GitHub Actions OIDC environment
       # and exchanges id-token for a short-lived publish credential.
-      - name: Publish to npm
-        run: |
-          set +e
-          npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
-          code=${PIPESTATUS[0]}
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 /tmp/publish.log | tr '\n' '|' | cut -c1-4000)
-            echo "::error title=npm-publish-failed::$msg"
-            exit "$code"
-          fi
+      - run: npm publish --provenance --access public
