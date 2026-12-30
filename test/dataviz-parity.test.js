@@ -106,7 +106,8 @@ test('render：meta 带 dataHash/specVersion/libVersion，HTML 带隐藏数据�
   const r = await renderTool({ data, format: 'html', outDir: out, name: 'parity', spec: { chart: 'bar', x: 'c', y: 'v', autoSubtitle: true } });
   assert.match(r.result.meta.dataHash, /^[0-9a-f]{16}$/);
   assert.match(r.result.meta.specVersion, /^[0-9a-f]{16}$/);
-  assert.equal(r.result.meta.libVersion, '0.1.0');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(r.result.meta.libVersion, pkg.version);
   assert.ok(r.result.meta.dataQuality);
   assert.match(r.result.embed.html, /iframe/);
   const html = readFileSync(r.result.files.html, 'utf8');
