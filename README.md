@@ -3,6 +3,7 @@
 English | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/blinkbean/insightify/actions/workflows/ci.yml/badge.svg)](https://github.com/blinkbean/insightify/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@blinkbean/insightify.svg)](https://www.npmjs.com/package/@blinkbean/insightify)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-6f42c1)
@@ -30,7 +31,7 @@ Both editions share the same core code and differ only in entry points and Skill
 
 ### 1. Install (npm recommended, no clone needed)
 
-The package is published on npm as **`@blinkbean/insightify`**.
+The package is published on npm as [**`@blinkbean/insightify`**](https://www.npmjs.com/package/@blinkbean/insightify).
 
 ```bash
 # Basic: global CLI, zero native dependencies (HTML only)

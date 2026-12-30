@@ -3,6 +3,7 @@
 [English](README.md) | 简体中文
 
 [![CI](https://github.com/blinkbean/insightify/actions/workflows/ci.yml/badge.svg)](https://github.com/blinkbean/insightify/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@blinkbean/insightify.svg)](https://www.npmjs.com/package/@blinkbean/insightify)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-6f42c1)
@@ -30,7 +31,7 @@
 
 ### 1. 安装（推荐 npm，无需克隆仓库）
 
-npm 包名为 **`@blinkbean/insightify`**。
+npm 包名为 [**`@blinkbean/insightify`**](https://www.npmjs.com/package/@blinkbean/insightify)。
 
 ```bash
 # 基础版：全局 CLI，零原生依赖（仅 HTML）
